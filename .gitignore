@@ -158,3 +158,8 @@ vite.config.ts.timestamp-*
 
 Backend/uploads/
 
+
+# Local Postman workspace files
+.postman/
+postman/
+
