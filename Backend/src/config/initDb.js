@@ -1,7 +1,7 @@
 import pool from "./db.js";
 import { ensureDatabase, testConnection } from "./db.js";
 import { createUsersTable } from "../models/userModel.js";
-import { seedDatabase } from "./seedDb.js";
+import { seedDatabase } from "../data/seedData.js";
 
 export async function createDomainTables() {
   await pool.query(`
