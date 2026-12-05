@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import pool from "./db.js";
+import pool from "../config/db.js";
 
 export async function seedDatabase() {
   const { rows } = await pool.query("SELECT COUNT(*)::int AS count FROM users");
