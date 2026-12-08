@@ -1,5 +1,4 @@
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
 import { AppError } from "../utils/AppError.js";
 import { validateLogin, validateRegister } from "../utils/validator.js";
 import {
@@ -7,7 +6,6 @@ import {
   COOKIE_NAME,
   cookieOptions,
   signToken,
-  verifyToken,
 } from "../utils/token.js";
 import {
   createUser,
@@ -99,22 +97,7 @@ export function logout(req, res) {
 }
 
 export async function getCurrentUser(req, res) {
-  const token = req.cookies[COOKIE_NAME];
-  let payload;
-  try {
-    payload = verifyToken(token);
-  } catch (error) {
-    if (error instanceof jwt.JsonWebTokenError) {
-      throw new AppError("Authentication required", 401);
-    }
-    throw error;
-  }
-
-  if (!payload || typeof payload !== "object" || !Number.isInteger(payload.id)) {
-    throw new AppError("Authentication required", 401);
-  }
-
-  const user = await findById(payload.id);
+  const user = await findById(req.userId);
   if (!user) {
     throw new AppError("Authentication required", 401);
   }

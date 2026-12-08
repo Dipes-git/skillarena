@@ -54,8 +54,8 @@ app.get("/api/health", async (req, res) => {
 app.get("/api/about", (req, res) => {
   res.json({
     project: "SkillArena",
-    version: "1.0.0",
-    sprint: 1,
+    version: "1.1.0",
+    sprint: 2,
   });
 });
 
