@@ -6,27 +6,27 @@ import Button from "../components/ui/Button";
 const sections = [
   {
     title: "1. Acceptance of Terms",
-    body: "By creating an account or accessing SkillArena, you agree to comply with these Terms and Conditions and all challenge guidelines published by platform administrators.",
+    body: "By registering an account or participating in SkillArena challenges, you agree to comply with these Terms and Conditions and any challenge-specific guidelines published by platform administrators.",
   },
   {
-    title: "2. Account Responsibility",
-    body: "You are responsible for maintaining the confidentiality of your login credentials and for all submissions, comments, and votes made under your account. Creating multiple accounts to manipulate rankings is prohibited.",
+    title: "2. Account Integrity & Conduct",
+    body: "Each participant may maintain one active account. Creating duplicate accounts to submit multiple entries per challenge or to manipulate peer-voting outcomes is strictly prohibited.",
   },
   {
-    title: "3. Original Submissions & Academic Integrity",
-    body: "All code snippets, written explanations, and visual designs submitted to challenges must be your own work. Copying unattributed templates, submitting plagiarized code, or uploading malicious payloads will result in removal and account suspension.",
+    title: "3. Original Work & Multi-Format Submissions",
+    body: "All code snippets, written rationale, and uploaded visual assets must be your original work. Unattributed template reuse, plagiarized code, or unsafe file uploads will result in removal and moderation action.",
   },
   {
     title: "4. Fair Peer Evaluation & Anti-Gaming Policy",
-    body: "Peer voting is designed to reward technical quality. Self-voting, duplicate voting, automated vote scripting, and coordinated voting rings are blocked by system controls and subject to moderation review.",
+    body: "Peer evaluation relies on honest community review. Self-voting, duplicate voting, rapid automated voting, and coordinated voting rings are prevented by platform controls and subject to review.",
   },
   {
-    title: "5. Content Moderation & Reporting",
-    body: "Users may report submissions or comments that violate these rules. Administrators review queued reports and may dismiss flags, remove offending entries, or suspend accounts to keep the community constructive.",
+    title: "5. Content Reporting & Administrative Moderation",
+    body: "Users may report submissions or comments that violate community standards. Administrators review flagged content in the moderation queue and record actions taken, including dismissals, removals, or suspensions.",
   },
   {
-    title: "6. Educational Prototype Scope",
-    body: "SkillArena is developed as an academic web engineering prototype. Account data, challenge scores, and leaderboard rankings are maintained for educational assessment and peer-review demonstration.",
+    title: "6. Academic Prototype Notice",
+    body: "SkillArena is an academic web development project built to demonstrate structured challenge lifecycles, multi-format submissions, and moderated peer evaluation.",
   },
 ];
 
@@ -36,21 +36,21 @@ export default function Terms() {
       <Container className="max-w-3xl">
         <div className="mb-8">
           <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">
-            Platform Guidelines
+            Platform Policies
           </p>
           <h1 className="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">
             Terms and Conditions
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            Rules governing participation, submissions, peer voting, and moderation on SkillArena.
+            Community rules for challenge participation, submissions, peer voting, and moderation on SkillArena.
           </p>
         </div>
 
         <div className="flex flex-col gap-4">
           {sections.map((section) => (
             <Card key={section.title}>
-              <h2 className="text-lg font-semibold text-slate-900">{section.title}</h2>
-              <p className="mt-2 text-sm text-slate-600">{section.body}</p>
+              <h2 className="text-base font-semibold text-slate-900">{section.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{section.body}</p>
             </Card>
           ))}
         </div>

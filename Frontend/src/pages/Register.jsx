@@ -66,24 +66,16 @@ export default function Register() {
   return (
     <AuthCard
       title="Create your account"
-      subtitle="Join SkillArena in under a minute"
-      footer={
-        <>
-          Already have an account?{" "}
-          <Link to="/login" className="font-semibold text-brand-600 hover:underline">
-            Log in
-          </Link>
-        </>
-      }
+      subtitle="Sign up to submit entries and participate in peer voting"
     >
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3.5">
         <Alert type="error">{serverError}</Alert>
         <Alert type="success">{successMsg}</Alert>
 
         <Input
           id="name"
           name="name"
-          label="Full name"
+          label="Full Name"
           placeholder="Your full name"
           autoComplete="name"
           value={form.name}
@@ -95,7 +87,7 @@ export default function Register() {
           id="username"
           name="username"
           label="Username"
-          placeholder="e.g. alex_craft"
+          placeholder="e.g. creative_dev"
           autoComplete="username"
           value={form.username}
           onChange={handleChange}
@@ -106,7 +98,7 @@ export default function Register() {
           id="email"
           name="email"
           type="email"
-          label="Email"
+          label="Email Address"
           placeholder="you@example.com"
           autoComplete="email"
           value={form.email}
@@ -118,6 +110,7 @@ export default function Register() {
           id="password"
           name="password"
           label="Password"
+          placeholder="At least 8 characters"
           autoComplete="new-password"
           value={form.password}
           onChange={handleChange}
@@ -127,28 +120,29 @@ export default function Register() {
         <PasswordInput
           id="confirmPassword"
           name="confirmPassword"
-          label="Confirm password"
+          label="Confirm Password"
+          placeholder="Re-enter your password"
           autoComplete="new-password"
           value={form.confirmPassword}
           onChange={handleChange}
           error={errors.confirmPassword}
         />
 
-        <div className="flex flex-col gap-1">
-          <label className="flex items-start gap-2.5 text-sm text-slate-700">
+        <div className="flex flex-col gap-1 pt-1">
+          <label className="flex items-start gap-2.5 text-xs text-slate-700">
             <input
               type="checkbox"
               name="termsAccepted"
               checked={form.termsAccepted}
               onChange={handleChange}
-              className="mt-1 h-4 w-4 accent-brand-600"
+              className="mt-0.5 h-4 w-4 accent-brand-600"
             />
             <span>
               I agree to the{" "}
               <Link to="/terms" className="font-semibold text-brand-600 hover:underline">
                 Terms and Conditions
               </Link>{" "}
-              and academic integrity rules.
+              and SkillArena academic integrity policy.
             </span>
           </label>
           {errors.termsAccepted && (
@@ -156,8 +150,8 @@ export default function Register() {
           )}
         </div>
 
-        <Button type="submit" className="w-full" disabled={submitting}>
-          {submitting ? "Creating account..." : "Create account"}
+        <Button type="submit" className="mt-1 w-full" disabled={submitting}>
+          {submitting ? "Creating account..." : "Create Account"}
         </Button>
       </form>
     </AuthCard>
