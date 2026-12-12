@@ -1,11 +1,24 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Shield } from "lucide-react";
 import Container from "./Container";
 import Button from "../ui/Button";
+import { useAuth } from "../../hooks/useAuth";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function closeMenu() {
+    setOpen(false);
+  }
+
+  async function handleLogout() {
+    await logout();
+    closeMenu();
+    navigate("/");
+  }
 
   const navLinkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors ${
@@ -29,18 +42,39 @@ export default function Navbar() {
               How it works
             </a>
             <NavLink to="/terms" className={navLinkClass}>
-              Terms & Conditions
+              Terms &amp; Conditions
             </NavLink>
+            {user && (
+              <NavLink to="/dashboard" className={navLinkClass}>
+                Dashboard
+              </NavLink>
+            )}
           </nav>
         </div>
 
         <div className="hidden items-center gap-2.5 md:flex">
-          <Button as={Link} to="/login" variant="outline" className="min-h-9 px-3.5 py-1.5 text-xs">
-            Log In
-          </Button>
-          <Button as={Link} to="/register" className="min-h-9 px-3.5 py-1.5 text-xs">
-            Sign Up
-          </Button>
+          {user ? (
+            <>
+              <span className="text-xs font-medium text-slate-600">
+                Hi, <span className="font-semibold text-slate-900">{user.name}</span>
+              </span>
+              <Button as={Link} to="/dashboard" variant="ghost" className="min-h-9 px-3 py-1.5 text-xs">
+                Dashboard
+              </Button>
+              <Button variant="outline" onClick={handleLogout} className="min-h-9 px-3.5 py-1.5 text-xs">
+                Log Out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button as={Link} to="/login" variant="outline" className="min-h-9 px-3.5 py-1.5 text-xs">
+                Log In
+              </Button>
+              <Button as={Link} to="/register" className="min-h-9 px-3.5 py-1.5 text-xs">
+                Sign Up
+              </Button>
+            </>
+          )}
         </div>
 
         <button
@@ -58,32 +92,47 @@ export default function Navbar() {
           <Container className="flex flex-col gap-1 py-3">
             <Link
               to="/"
-              onClick={() => setOpen(false)}
+              onClick={closeMenu}
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
             >
               Home
             </Link>
             <a
               href="/#how"
-              onClick={() => setOpen(false)}
+              onClick={closeMenu}
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
             >
               How it works
             </a>
             <Link
               to="/terms"
-              onClick={() => setOpen(false)}
+              onClick={closeMenu}
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
             >
-              Terms & Conditions
+              Terms &amp; Conditions
             </Link>
+
             <div className="mt-2 flex flex-col gap-2">
-              <Button as={Link} to="/login" variant="outline" onClick={() => setOpen(false)}>
-                Log In
-              </Button>
-              <Button as={Link} to="/register" onClick={() => setOpen(false)}>
-                Sign Up
-              </Button>
+              {user ? (
+                <>
+                  <p className="px-3 text-xs text-slate-600">Signed in as {user.name}</p>
+                  <Button as={Link} to="/dashboard" onClick={closeMenu}>
+                    Dashboard
+                  </Button>
+                  <Button variant="outline" onClick={handleLogout}>
+                    Log Out
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button as={Link} to="/login" variant="outline" onClick={closeMenu}>
+                    Log In
+                  </Button>
+                  <Button as={Link} to="/register" onClick={closeMenu}>
+                    Sign Up
+                  </Button>
+                </>
+              )}
             </div>
           </Container>
         </div>
