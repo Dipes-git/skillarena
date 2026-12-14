@@ -1,14 +1,17 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
 import Alert from "../components/ui/Alert";
 import Input from "../components/ui/Input";
 import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
+import { useAuth } from "../hooks/useAuth";
 import { validateRegister } from "../utils/validators";
-import { apiRequest } from "../api/client";
 
 export default function Register() {
+  const { register } = useAuth();
+  const navigate = useNavigate();
+
   const [form, setForm] = useState({
     name: "",
     username: "",
@@ -19,7 +22,6 @@ export default function Register() {
   });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
-  const [successMsg, setSuccessMsg] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   function handleChange(e) {
@@ -30,7 +32,6 @@ export default function Register() {
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
-    setSuccessMsg("");
 
     const nextErrors = validateRegister(form);
     setErrors(nextErrors);
@@ -38,24 +39,13 @@ export default function Register() {
 
     setSubmitting(true);
     try {
-      const data = await apiRequest("/api/auth/register", {
-        method: "POST",
-        body: JSON.stringify({
-          name: form.name.trim(),
-          username: form.username.trim(),
-          email: form.email.trim(),
-          password: form.password,
-        }),
+      await register({
+        name: form.name.trim(),
+        username: form.username.trim(),
+        email: form.email.trim(),
+        password: form.password,
       });
-      setSuccessMsg(`Account created for @${data.user.username}.`);
-      setForm({
-        name: "",
-        username: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
-        termsAccepted: false,
-      });
+      navigate("/login", { state: { registered: true } });
     } catch (err) {
       setServerError(err.message || "Could not create account.");
     } finally {
@@ -70,7 +60,6 @@ export default function Register() {
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3.5">
         <Alert type="error">{serverError}</Alert>
-        <Alert type="success">{successMsg}</Alert>
 
         <Input
           id="name"

@@ -1,14 +1,17 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
 import Alert from "../components/ui/Alert";
 import Input from "../components/ui/Input";
 import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
+import { useAuth } from "../hooks/useAuth";
 import { validateLogin } from "../utils/validators";
-import { apiRequest } from "../api/client";
 
 export default function Login() {
+  const { login } = useAuth();
+  const location = useLocation();
+
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -16,7 +19,6 @@ export default function Login() {
   });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
-  const [successMsg, setSuccessMsg] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   function handleChange(e) {
@@ -26,17 +28,12 @@ export default function Login() {
 
   async function submitCredentials(identifier, password) {
     setServerError("");
-    setSuccessMsg("");
     setSubmitting(true);
     try {
-      const data = await apiRequest("/api/auth/login", {
-        method: "POST",
-        body: JSON.stringify({
-          email_or_username: identifier,
-          password,
-        }),
+      await login({
+        email_or_username: identifier,
+        password,
       });
-      setSuccessMsg(`Signed in as @${data.user.username} (${data.user.role}).`);
     } catch (err) {
       setServerError(err.message || "Invalid email or password.");
     } finally {
@@ -47,7 +44,6 @@ export default function Login() {
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
-    setSuccessMsg("");
 
     const nextErrors = validateLogin(form);
     setErrors(nextErrors);
@@ -62,8 +58,10 @@ export default function Login() {
       subtitle="Enter your credentials to access your challenges"
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+        {location.state?.registered && (
+          <Alert type="success">Account created. You can log in now.</Alert>
+        )}
         <Alert type="error">{serverError}</Alert>
-        <Alert type="success">{successMsg}</Alert>
 
         <Input
           id="email"
