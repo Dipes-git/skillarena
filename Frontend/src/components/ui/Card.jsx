@@ -1,7 +1,7 @@
 export default function Card({ children, className = "" }) {
   return (
     <div
-      className={`rounded-xl border border-slate-200 bg-white p-6 ${className}`}
+      className={`rounded-[10px] border border-line bg-surface p-6 ${className}`}
     >
       {children}
     </div>
