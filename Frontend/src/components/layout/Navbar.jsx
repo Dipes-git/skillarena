@@ -38,16 +38,29 @@ export default function Navbar() {
             <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
-            <a href="/#how" className="text-sm font-medium text-slate-600 hover:text-slate-900">
-              How it works
-            </a>
-            <NavLink to="/terms" className={navLinkClass}>
-              Terms &amp; Conditions
-            </NavLink>
-            {user && (
-              <NavLink to="/dashboard" className={navLinkClass}>
-                Dashboard
-              </NavLink>
+            {user ? (
+              <>
+                <NavLink to="/dashboard" className={navLinkClass}>
+                  Dashboard
+                </NavLink>
+                <NavLink to="/challenges" className={navLinkClass}>
+                  Challenges
+                </NavLink>
+                {user.role === "admin" && (
+                  <NavLink to="/admin" className={navLinkClass}>
+                    Admin Portal
+                  </NavLink>
+                )}
+              </>
+            ) : (
+              <>
+                <a href="/#how" className="text-sm font-medium text-slate-600 hover:text-slate-900">
+                  How it works
+                </a>
+                <NavLink to="/terms" className={navLinkClass}>
+                  Terms &amp; Conditions
+                </NavLink>
+              </>
             )}
           </nav>
         </div>
@@ -57,10 +70,10 @@ export default function Navbar() {
             <>
               <span className="text-xs font-medium text-slate-600">
                 Hi, <span className="font-semibold text-slate-900">{user.name}</span>
+                <span className="ml-1.5 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-slate-600">
+                  {user.role}
+                </span>
               </span>
-              <Button as={Link} to="/dashboard" variant="ghost" className="min-h-9 px-3 py-1.5 text-xs">
-                Dashboard
-              </Button>
               <Button variant="outline" onClick={handleLogout} className="min-h-9 px-3.5 py-1.5 text-xs">
                 Log Out
               </Button>
@@ -97,28 +110,57 @@ export default function Navbar() {
             >
               Home
             </Link>
-            <a
-              href="/#how"
-              onClick={closeMenu}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              How it works
-            </a>
-            <Link
-              to="/terms"
-              onClick={closeMenu}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Terms &amp; Conditions
-            </Link>
+            {user ? (
+              <>
+                <Link
+                  to="/dashboard"
+                  onClick={closeMenu}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                >
+                  Dashboard
+                </Link>
+                <Link
+                  to="/challenges"
+                  onClick={closeMenu}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                >
+                  Challenges
+                </Link>
+                {user.role === "admin" && (
+                  <Link
+                    to="/admin"
+                    onClick={closeMenu}
+                    className="rounded-lg px-3 py-2.5 text-sm font-medium text-brand-700 hover:bg-brand-50"
+                  >
+                    Admin Portal
+                  </Link>
+                )}
+              </>
+            ) : (
+              <>
+                <a
+                  href="/#how"
+                  onClick={closeMenu}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                >
+                  How it works
+                </a>
+                <Link
+                  to="/terms"
+                  onClick={closeMenu}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                >
+                  Terms &amp; Conditions
+                </Link>
+              </>
+            )}
 
             <div className="mt-2 flex flex-col gap-2">
               {user ? (
                 <>
-                  <p className="px-3 text-xs text-slate-600">Signed in as {user.name}</p>
-                  <Button as={Link} to="/dashboard" onClick={closeMenu}>
-                    Dashboard
-                  </Button>
+                  <p className="px-3 text-xs text-slate-600">
+                    Signed in as {user.name} ({user.role})
+                  </p>
                   <Button variant="outline" onClick={handleLogout}>
                     Log Out
                   </Button>
