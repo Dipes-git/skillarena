@@ -19,10 +19,10 @@ import {
   updateCategory,
 } from "../api/categories";
 
-const statusStyles = {
-  SUBMISSION: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  VOTING: "border-brand-100 bg-brand-50 text-brand-700",
-  COMPLETED: "border-slate-200 bg-slate-100 text-slate-700",
+const statusTextStyles = {
+  SUBMISSION: "text-teal-700",
+  VOTING: "text-amber-700",
+  COMPLETED: "text-slate-600",
 };
 
 export default function AdminPortal() {
@@ -117,17 +117,13 @@ export default function AdminPortal() {
   return (
     <section className="bg-slate-50 py-8 sm:py-12">
       <Container>
-        <div className="border-b border-slate-200 pb-6">
-          <div className="inline-flex items-center gap-1.5 rounded-md border border-brand-100 bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">
-            <Shield size={13} />
-            <span>RBAC Protected · Admin Only</span>
-          </div>
-          <h1 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
+        <div className="border-b border-line pb-6">
+          <h1 className="text-[28px] font-bold text-ink sm:text-3xl">
             Admin Management Portal
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Full Create, Retrieve, Update, and Delete (CRUD) for SkillArena Challenges and
-            Categories.
+          <p className="mt-1 text-sm text-muted">
+            Role-Based Access Control (Admin only) &middot; Full CRUD for SkillArena Challenges
+            and Categories.
           </p>
         </div>
 
@@ -219,8 +215,8 @@ export default function AdminPortal() {
                     <td className="px-5 py-3.5 font-medium text-slate-800">+{ch.point_value}</td>
                     <td className="px-5 py-3.5">
                       <span
-                        className={`rounded-md border px-2 py-0.5 text-xs font-semibold ${
-                          statusStyles[ch.status] || statusStyles.COMPLETED
+                        className={`tabular-mono text-xs font-semibold ${
+                          statusTextStyles[ch.status] || statusTextStyles.COMPLETED
                         }`}
                       >
                         {ch.status}

@@ -51,14 +51,12 @@ export default function Hero() {
             </dl>
           </div>
 
-          {/* Right 5 columns: Devpost-style Active Brief Card */}
+          {/* Right 5 columns: Devpost-style Active Brief Card (No Pills) */}
           <aside className="lg:col-span-5">
-            <div className="rounded-[10px] border border-line bg-surface p-6">
-              <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
-                <span className="text-sm font-medium text-muted">Active Brief · Design</span>
-                <span className="rounded-[6px] border border-amber-200 bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800">
-                  Voting open
-                </span>
+            <div className="rounded-[10px] border border-line border-l-4 border-l-[#B83280] bg-surface p-6">
+              <div className="flex items-center justify-between gap-3 border-b border-line pb-4 text-sm">
+                <span className="font-semibold text-ink">Design</span>
+                <span className="tabular-mono text-muted">In Peer Voting</span>
               </div>
 
               <h2 className="mt-4 text-[20px] font-semibold leading-[1.35] text-ink">
