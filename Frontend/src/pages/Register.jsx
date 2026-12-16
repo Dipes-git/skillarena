@@ -56,32 +56,34 @@ export default function Register() {
   return (
     <AuthCard
       title="Create your account"
-      subtitle="Sign up to submit entries and participate in peer voting"
+      subtitle="Register once to submit challenge entries and cast peer votes."
     >
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3.5">
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         <Alert type="error">{serverError}</Alert>
 
-        <Input
-          id="name"
-          name="name"
-          label="Full Name"
-          placeholder="Your full name"
-          autoComplete="name"
-          value={form.name}
-          onChange={handleChange}
-          error={errors.name}
-        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Input
+            id="name"
+            name="name"
+            label="Full Name"
+            placeholder="Alex Rivera"
+            autoComplete="name"
+            value={form.name}
+            onChange={handleChange}
+            error={errors.name}
+          />
 
-        <Input
-          id="username"
-          name="username"
-          label="Username"
-          placeholder="e.g. creative_dev"
-          autoComplete="username"
-          value={form.username}
-          onChange={handleChange}
-          error={errors.username}
-        />
+          <Input
+            id="username"
+            name="username"
+            label="Username"
+            placeholder="alex_craft"
+            autoComplete="username"
+            value={form.username}
+            onChange={handleChange}
+            error={errors.username}
+          />
+        </div>
 
         <Input
           id="email"
@@ -95,52 +97,54 @@ export default function Register() {
           error={errors.email}
         />
 
-        <PasswordInput
-          id="password"
-          name="password"
-          label="Password"
-          placeholder="At least 8 characters"
-          autoComplete="new-password"
-          value={form.password}
-          onChange={handleChange}
-          error={errors.password}
-        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <PasswordInput
+            id="password"
+            name="password"
+            label="Password"
+            placeholder="At least 8 characters"
+            autoComplete="new-password"
+            value={form.password}
+            onChange={handleChange}
+            error={errors.password}
+          />
 
-        <PasswordInput
-          id="confirmPassword"
-          name="confirmPassword"
-          label="Confirm Password"
-          placeholder="Re-enter your password"
-          autoComplete="new-password"
-          value={form.confirmPassword}
-          onChange={handleChange}
-          error={errors.confirmPassword}
-        />
+          <PasswordInput
+            id="confirmPassword"
+            name="confirmPassword"
+            label="Confirm Password"
+            placeholder="Re-enter password"
+            autoComplete="new-password"
+            value={form.confirmPassword}
+            onChange={handleChange}
+            error={errors.confirmPassword}
+          />
+        </div>
 
         <div className="flex flex-col gap-1 pt-1">
-          <label className="flex items-start gap-2.5 text-xs text-slate-700">
+          <label className="flex items-start gap-2.5 text-xs text-muted">
             <input
               type="checkbox"
               name="termsAccepted"
               checked={form.termsAccepted}
               onChange={handleChange}
-              className="mt-0.5 h-4 w-4 accent-brand-600"
+              className="mt-0.5 h-4 w-4 accent-accent"
             />
             <span>
               I agree to the{" "}
-              <Link to="/terms" className="font-semibold text-brand-600 hover:underline">
+              <Link to="/terms" className="font-semibold text-accent hover:underline">
                 Terms and Conditions
               </Link>{" "}
               and SkillArena academic integrity policy.
             </span>
           </label>
           {errors.termsAccepted && (
-            <p className="text-xs text-red-600">{errors.termsAccepted}</p>
+            <p className="text-xs text-red-700">{errors.termsAccepted}</p>
           )}
         </div>
 
         <Button type="submit" className="mt-1 w-full" disabled={submitting}>
-          {submitting ? "Creating account..." : "Create Account"}
+          {submitting ? "Creating account..." : "Create account"}
         </Button>
       </form>
     </AuthCard>

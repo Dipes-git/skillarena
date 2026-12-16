@@ -54,8 +54,8 @@ export default function Login() {
 
   return (
     <AuthCard
-      title="Welcome back"
-      subtitle="Enter your credentials to access your challenges"
+      title="Log in to SkillArena"
+      subtitle="Enter your email or username to open your workspace."
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         {location.state?.registered && (
@@ -67,8 +67,8 @@ export default function Login() {
           id="email"
           name="email"
           type="text"
-          label="Email Address"
-          placeholder="you@example.com"
+          label="Email or Username"
+          placeholder="alex@skillarena.edu"
           autoComplete="username"
           value={form.email}
           onChange={handleChange}
@@ -87,48 +87,58 @@ export default function Login() {
         />
 
         <div className="flex items-center justify-between text-xs">
-          <label className="flex items-center gap-2 text-slate-600">
+          <label className="flex items-center gap-2 text-muted">
             <input
               type="checkbox"
               name="rememberMe"
               checked={form.rememberMe}
               onChange={handleChange}
-              className="h-4 w-4 accent-brand-600"
+              className="h-4 w-4 accent-accent"
             />
             <span>Remember me</span>
           </label>
-          <Link to="/terms" className="font-medium text-brand-600 hover:underline">
+          <Link to="/terms" className="font-medium text-accent hover:underline">
             Terms &amp; Conditions
           </Link>
         </div>
 
-        <Button type="submit" className="w-full" disabled={submitting}>
-          {submitting ? "Logging in..." : "Login"}
+        <Button type="submit" className="mt-1 w-full" disabled={submitting}>
+          {submitting ? "Logging in..." : "Log in"}
         </Button>
 
-        <div className="mt-2 border-t border-slate-200 pt-4">
-          <p className="text-center text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-            Demo Quick Access
+        {/* Demo Account Quick Access */}
+        <div className="mt-3 border-t border-line pt-5">
+          <p className="text-xs font-semibold text-ink">Demo accounts</p>
+          <p className="mt-0.5 text-xs text-muted">
+            One-click sign-in for testing standard and admin roles.
           </p>
-          <div className="mt-2.5 flex flex-col gap-2">
-            <Button
+
+          <div className="mt-3 divide-y divide-line overflow-hidden rounded-[6px] border border-line">
+            <button
               type="button"
-              variant="outline"
-              className="min-h-9 w-full py-1.5 text-xs"
               disabled={submitting}
               onClick={() => submitCredentials("alex@skillarena.edu", "Password123!")}
+              className="flex w-full cursor-pointer items-center justify-between bg-surface px-3.5 py-2.5 text-left text-xs transition-colors hover:bg-page disabled:opacity-50"
             >
-              Login as Normal User (Alex)
-            </Button>
-            <Button
+              <div>
+                <p className="font-semibold text-ink">Alex Rivera</p>
+                <p className="tabular-mono text-[11px] text-muted">alex@skillarena.edu</p>
+              </div>
+              <span className="tabular-mono font-medium text-accent">user &rarr;</span>
+            </button>
+
+            <button
               type="button"
-              variant="outline"
-              className="min-h-9 w-full border-red-200 py-1.5 text-xs text-red-700 hover:bg-red-50"
               disabled={submitting}
               onClick={() => submitCredentials("admin@skillarena.edu", "Password123!")}
+              className="flex w-full cursor-pointer items-center justify-between bg-surface px-3.5 py-2.5 text-left text-xs transition-colors hover:bg-page disabled:opacity-50"
             >
-              Login as Administrator (Admin)
-            </Button>
+              <div>
+                <p className="font-semibold text-ink">SkillArena Admin</p>
+                <p className="tabular-mono text-[11px] text-muted">admin@skillarena.edu</p>
+              </div>
+              <span className="tabular-mono font-medium text-ink">admin &rarr;</span>
+            </button>
           </div>
         </div>
       </form>

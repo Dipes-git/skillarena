@@ -1,134 +1,93 @@
 import { NavLink } from "react-router-dom";
-import { Award, CheckSquare, Clock, Shield, Trophy } from "lucide-react";
+
+const steps = [
+  {
+    num: "01",
+    title: "Submit within 24 hours",
+    body: "Work on one concrete brief in Code, Design, Writing, or Photo under fixed rules.",
+  },
+  {
+    num: "02",
+    title: "Anonymous peer voting",
+    body: "Author identities stay hidden until voting closes so entries are judged on the work.",
+  },
+  {
+    num: "03",
+    title: "Public standings and archive",
+    body: "Every completed round records points, streaks, and winning entries in PostgreSQL.",
+  },
+];
 
 export default function AuthCard({ title, subtitle, children }) {
   const tabClass = ({ isActive }) =>
-    `flex-1 border-b-2 py-3.5 text-center text-sm font-semibold transition-colors ${
+    `flex-1 border-b-2 py-3.5 text-center text-sm transition-colors ${
       isActive
-        ? "border-brand-600 text-brand-600"
-        : "border-transparent text-slate-500 hover:text-slate-800"
+        ? "border-accent font-semibold text-ink"
+        : "border-transparent font-medium text-muted hover:text-ink"
     }`;
 
   return (
-    <div className="bg-slate-50">
-      <div className="mx-auto grid min-h-[calc(100vh-8rem)] max-w-6xl lg:grid-cols-12">
-        {/* Left Panel: Product Context & Showcase (matches Proposal Figures 5 & 6) */}
-        <div className="flex flex-col justify-center border-b border-slate-200 px-6 py-10 sm:px-10 lg:col-span-6 lg:border-b-0 lg:border-r lg:py-12">
-          <div className="mx-auto w-full max-w-md">
-            <div className="inline-flex items-center gap-2 text-sm font-bold text-slate-900">
-              <Shield size={20} className="text-brand-600" />
-              <span>SkillArena</span>
-            </div>
+    <div className="bg-page">
+      <div className="mx-auto grid min-h-[calc(100vh-8rem)] max-w-[1200px] lg:grid-cols-12">
+        {/* Left Editorial Panel (Deep Marine Teal) */}
+        <div className="flex flex-col justify-between bg-[#003844] px-6 py-10 text-white sm:px-10 lg:col-span-5 lg:py-14">
+          <div>
+            <p className="tabular-mono text-xs text-white/70">SkillArena &middot; Member Access</p>
 
-            <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-              Enter the arena.
+            <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-[34px]">
+              Daily timed briefs.
               <br />
-              Prove your craft.
+              Scored by your peers.
             </h1>
 
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Join daily creative competitions in design, code, writing, and photography.
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75">
+              Sign in to submit entries, vote anonymously on active rounds, and track your
+              standing across four disciplines.
             </p>
 
-            <div className="mt-6 space-y-4">
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-brand-600">
-                  <Trophy size={16} />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">Daily creative challenges</p>
-                  <p className="text-xs text-slate-600">
-                    Fresh prompts released every 24 hours with clear constraints.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-brand-600">
-                  <CheckSquare size={16} />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">Vote on community entries</p>
-                  <p className="text-xs text-slate-600">
-                    Blind peer evaluation and fair community scoring.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-brand-600">
-                  <Award size={16} />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">Win and defend your title</p>
-                  <p className="text-xs text-slate-600">
-                    Earn placement points, hold titles, and build your winning streak.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border border-slate-200 bg-white p-3.5">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                  Today&apos;s Challenge
-                </p>
-                <p className="mt-1 text-xs font-semibold text-slate-900">
-                  Design a Public Transit Screen
-                </p>
-                <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
-                  <span className="inline-flex items-center gap-1">
-                    <Clock size={11} />
-                    06:22:10 left
+            <ol className="mt-8 divide-y divide-white/15 border-y border-white/15">
+              {steps.map((step) => (
+                <li key={step.num} className="flex gap-4 py-4">
+                  <span className="tabular-mono pt-0.5 text-xs font-semibold text-[#7DD3E8]">
+                    {step.num}
                   </span>
-                  <span>3 entries</span>
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-slate-200 bg-white p-3.5">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                  Top Creators This Week
-                </p>
-                <div className="mt-1.5 space-y-1 text-xs text-slate-700">
-                  <div className="flex items-center justify-between">
-                    <span>1. @alex_craft</span>
-                    <span className="font-semibold text-slate-900">1,240 pts</span>
+                  <div>
+                    <p className="text-sm font-semibold text-white">{step.title}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-white/70">{step.body}</p>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span>2. @maya_ux</span>
-                    <span className="font-semibold text-slate-900">980 pts</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span>3. @dev_rohit</span>
-                    <span className="font-semibold text-slate-900">840 pts</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-5 flex items-center gap-2 text-xs text-slate-500">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span>Daily peer evaluation active across 4 skill categories.</span>
-            </div>
+                </li>
+              ))}
+            </ol>
           </div>
+
+          <dl className="mt-8 grid grid-cols-2 gap-4 pt-4 text-xs">
+            <div>
+              <dt className="text-white/60">Disciplines</dt>
+              <dd className="mt-1 font-medium text-white">Design, Code, Writing, Photo</dd>
+            </div>
+            <div>
+              <dt className="text-white/60">Round cycle</dt>
+              <dd className="tabular-mono mt-1 font-medium text-white">24h submit / 24h vote</dd>
+            </div>
+          </dl>
         </div>
 
-        {/* Right Panel: Tabbed Login / Register Card */}
-        <div className="flex items-center justify-center px-6 py-10 sm:px-10 lg:col-span-6 lg:py-12">
-          <div className="w-full max-w-md overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <div className="flex border-b border-slate-200">
+        {/* Right Form Panel */}
+        <div className="flex items-center justify-center px-6 py-10 sm:px-10 lg:col-span-7 lg:py-14">
+          <div className="w-full max-w-lg overflow-hidden rounded-[10px] border border-line bg-surface">
+            <div className="flex border-b border-line bg-hero-tint/50">
               <NavLink to="/login" className={tabClass}>
-                Login
+                Log in
               </NavLink>
               <NavLink to="/register" className={tabClass}>
-                Register
+                Create account
               </NavLink>
             </div>
 
-            <div className="p-6 sm:p-7">
-              <h2 className="text-xl font-bold text-slate-900">{title}</h2>
-              <p className="mt-1 text-xs text-slate-600">{subtitle}</p>
-              <div className="mt-5">{children}</div>
+            <div className="p-6 sm:p-8">
+              <h2 className="text-xl font-bold text-ink">{title}</h2>
+              <p className="mt-1 text-sm text-muted">{subtitle}</p>
+              <div className="mt-6">{children}</div>
             </div>
           </div>
         </div>
