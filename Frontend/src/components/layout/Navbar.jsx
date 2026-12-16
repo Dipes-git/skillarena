@@ -22,17 +22,17 @@ export default function Navbar() {
   const navLinkClass = ({ isActive }) =>
     `rounded-[6px] px-3 py-2 text-sm font-medium transition-colors duration-150 ease-out ${
       isActive
-        ? "bg-accent-tint font-semibold text-accent"
-        : "text-muted hover:bg-page hover:text-ink"
+        ? "bg-white font-semibold text-nav"
+        : "text-teal-100 hover:bg-accent hover:text-white"
     }`;
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-surface">
+    <header className="sticky top-0 z-20 border-b border-accent bg-nav text-white">
       <Container className="flex h-16 items-center justify-between gap-4">
         <div className="flex items-center gap-6">
           <Link
             to="/"
-            className="font-heading text-xl font-bold tracking-tight text-ink"
+            className="font-heading text-xl font-bold tracking-tight text-white"
           >
             SkillArena
           </Link>
@@ -59,13 +59,13 @@ export default function Navbar() {
               <>
                 <a
                   href="/#open-challenges"
-                  className="rounded-[6px] px-3 py-2 text-sm font-medium text-muted transition-colors duration-150 ease-out hover:bg-page hover:text-ink"
+                  className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 transition-colors duration-150 ease-out hover:bg-accent hover:text-white"
                 >
                   Open challenges
                 </a>
                 <a
                   href="/#how"
-                  className="rounded-[6px] px-3 py-2 text-sm font-medium text-muted transition-colors duration-150 ease-out hover:bg-page hover:text-ink"
+                  className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 transition-colors duration-150 ease-out hover:bg-accent hover:text-white"
                 >
                   How it works
                 </a>
@@ -80,22 +80,34 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           {user ? (
             <>
-              <span className="text-sm text-muted">
+              <span className="text-sm text-teal-100">
                 {user.name}{" "}
-                <span className="tabular-mono rounded-[6px] border border-line bg-page px-2 py-1 text-xs font-medium uppercase text-ink">
+                <span className="tabular-mono rounded-[6px] border border-accent bg-accent px-2 py-1 text-xs font-semibold uppercase text-white">
                   {user.role}
                 </span>
               </span>
-              <Button variant="outline" onClick={handleLogout} className="px-3 py-2">
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="min-h-11 rounded-[6px] border border-teal-200/40 bg-transparent px-3 py-2 text-sm font-semibold text-white transition-colors duration-150 ease-out hover:bg-accent"
+              >
                 Log out
-              </Button>
+              </button>
             </>
           ) : (
             <>
-              <Button as={Link} to="/login" variant="ghost" className="px-3 py-2">
+              <Link
+                to="/login"
+                className="inline-flex min-h-11 items-center rounded-[6px] px-3 py-2 text-sm font-semibold text-teal-100 transition-colors duration-150 ease-out hover:bg-accent hover:text-white"
+              >
                 Log in
-              </Button>
-              <Button as={Link} to="/register" className="px-4 py-2">
+              </Link>
+              <Button
+                as={Link}
+                to="/register"
+                variant="light"
+                className="px-4 py-2 text-nav hover:bg-accent-tint"
+              >
                 Create your account
               </Button>
             </>
@@ -104,7 +116,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="min-h-11 rounded-[6px] border border-line px-3 text-sm font-semibold text-ink transition-colors duration-150 ease-out hover:bg-page md:hidden"
+          className="min-h-11 rounded-[6px] border border-teal-200/40 px-3 text-sm font-semibold text-white transition-colors duration-150 ease-out hover:bg-accent md:hidden"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
         >
@@ -113,46 +125,54 @@ export default function Navbar() {
       </Container>
 
       {open && (
-        <div className="border-t border-line bg-surface md:hidden">
+        <div className="border-t border-accent bg-nav md:hidden">
           <Container className="flex flex-col gap-2 py-4">
             {user ? (
               <>
-                <Link to="/" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-ink hover:bg-page">
+                <Link to="/" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 hover:bg-accent hover:text-white">
                   Home
                 </Link>
-                <Link to="/dashboard" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-ink hover:bg-page">
+                <Link to="/dashboard" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 hover:bg-accent hover:text-white">
                   Dashboard
                 </Link>
-                <Link to="/challenges" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-ink hover:bg-page">
+                <Link to="/challenges" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 hover:bg-accent hover:text-white">
                   Challenges
                 </Link>
                 {user.role === "admin" && (
-                  <Link to="/admin" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-semibold text-accent hover:bg-accent-tint">
+                  <Link to="/admin" onClick={closeMenu} className="rounded-[6px] bg-white px-3 py-2 text-sm font-semibold text-nav">
                     Admin Portal
                   </Link>
                 )}
-                <div className="mt-2 border-t border-line pt-3">
-                  <Button variant="outline" onClick={handleLogout} className="w-full">
+                <div className="mt-2 border-t border-accent pt-3">
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="min-h-11 w-full rounded-[6px] border border-teal-200/40 px-4 py-2 text-sm font-semibold text-white hover:bg-accent"
+                  >
                     Log out
-                  </Button>
+                  </button>
                 </div>
               </>
             ) : (
               <>
-                <a href="/#open-challenges" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-ink hover:bg-page">
+                <a href="/#open-challenges" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 hover:bg-accent hover:text-white">
                   Open challenges
                 </a>
-                <a href="/#how" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-ink hover:bg-page">
+                <a href="/#how" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 hover:bg-accent hover:text-white">
                   How it works
                 </a>
-                <Link to="/terms" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-ink hover:bg-page">
+                <Link to="/terms" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 hover:bg-accent hover:text-white">
                   Terms
                 </Link>
-                <div className="mt-2 flex flex-col gap-2 border-t border-line pt-3">
-                  <Button as={Link} to="/login" variant="outline" onClick={closeMenu} className="w-full">
+                <div className="mt-2 flex flex-col gap-2 border-t border-accent pt-3">
+                  <Link
+                    to="/login"
+                    onClick={closeMenu}
+                    className="inline-flex min-h-11 w-full items-center justify-center rounded-[6px] border border-teal-200/40 px-4 py-2 text-sm font-semibold text-white hover:bg-accent"
+                  >
                     Log in
-                  </Button>
-                  <Button as={Link} to="/register" onClick={closeMenu} className="w-full">
+                  </Link>
+                  <Button as={Link} to="/register" variant="light" onClick={closeMenu} className="w-full text-nav">
                     Create your account
                   </Button>
                 </div>

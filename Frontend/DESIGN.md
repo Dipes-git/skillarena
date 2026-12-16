@@ -9,15 +9,16 @@
 
 | Token | Value | Usage |
 | :--- | :--- | :--- |
-| `--bg-page` | `#F7F8FA` | Primary page canvas (cool editorial off-white) |
-| `--bg-surface` | `#FFFFFF` | Cards, directory rows, tables, inputs, navbar |
-| `--text-primary` | `#111827` | Headings, primary labels, active navigation |
-| `--text-secondary` | `#4B5563` | Body copy, descriptions, secondary metadata |
-| `--border-default` | `#D8DEE6` | 1px structural borders and table/list dividers |
-| `--accent` | `#005F73` | **Primary CTA, active/selected states, focus rings ONLY** |
+| `--bg-page` | `#EEF5F6` | Primary page canvas (cool marine-tinted off-white) |
+| `--bg-surface` | `#FFFFFF` | Cards, directory rows, tables, inputs |
+| `--bg-nav` | `#003844` | Deep marine teal Navbar and Footer framing |
+| `--text-primary` | `#111827` | Headings, primary labels |
+| `--text-secondary` | `#475569` | Body copy, descriptions, secondary metadata |
+| `--border-default` | `#CFE0E4` | 1px structural borders and table/list dividers |
+| `--accent` | `#005F73` | **Primary CTA, active/selected states, focus rings** |
 | `--accent-hover` | `#004A59` | Primary CTA hover |
 | `--accent-active` | `#003844` | Primary CTA active press |
-| `--accent-tint` | `#E6F2F4` | Selected tab/nav background fill only |
+| `--accent-tint` | `#E2F1F4` | Hero tint and selected state background fill |
 | `--status-success` | `#0F766E` / `#ECFDF5` | Open submission status and success alerts |
 | `--status-warning` | `#B45309` / `#FFFBEB` | Voting phase status and warning notices |
 | `--status-error` | `#B91C1C` / `#FEF2F2` | Validation errors and destructive actions |

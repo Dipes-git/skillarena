@@ -2,21 +2,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-page: #F7F8FA;
+  --color-page: #EEF5F6;
   --color-surface: #FFFFFF;
+  --color-nav: #003844;
   --color-ink: #111827;
-  --color-muted: #4B5563;
-  --color-line: #D8DEE6;
+  --color-muted: #475569;
+  --color-line: #CFE0E4;
 
   --color-accent: #005F73;
   --color-accent-hover: #004A59;
   --color-accent-active: #003844;
-  --color-accent-tint: #E6F2F4;
+  --color-accent-tint: #E2F1F4;
 
   /* Brand aliases for existing app views */
-  --color-brand-50: #E6F2F4;
-  --color-brand-100: #CCE5EA;
-  --color-brand-500: #00778F;
+  --color-brand-50: #E2F1F4;
+  --color-brand-100: #C2E1E8;
+  --color-brand-500: #0A7B92;
   --color-brand-600: #005F73;
   --color-brand-700: #004A59;
   --color-brand-900: #003844;
@@ -57,7 +58,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 2px solid #005F73;
+  outline: 2px solid #0A7B92;
   outline-offset: 2px;
 }
 

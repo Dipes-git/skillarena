@@ -6,6 +6,7 @@ const boardChallenges = [
     id: 1,
     title: "Design a Public Transit Departures Screen",
     category: "Design",
+    accentBorder: "border-l-[#B83280]",
     difficulty: "Intermediate",
     points: "+15 pts",
     phase: "Voting",
@@ -18,6 +19,7 @@ const boardChallenges = [
     id: 2,
     title: "Build an Accessible Range Slider Component",
     category: "Code",
+    accentBorder: "border-l-[#0F766E]",
     difficulty: "Advanced",
     points: "+20 pts",
     phase: "Submission",
@@ -29,6 +31,7 @@ const boardChallenges = [
     id: 3,
     title: "Write Error Guidance for a Database Migration Failure",
     category: "Writing",
+    accentBorder: "border-l-[#C05621]",
     difficulty: "Beginner",
     points: "+10 pts",
     phase: "Completed",
@@ -64,7 +67,7 @@ export default function ChallengeDirectory() {
           {boardChallenges.map((item) => (
             <article
               key={item.id}
-              className="grid gap-4 rounded-[10px] border border-line bg-surface p-6 transition-shadow duration-150 ease-out hover:shadow-[0_2px_6px_rgba(17,24,39,0.06)] lg:grid-cols-12 lg:items-center"
+              className={`grid gap-4 rounded-[10px] border border-line border-l-4 ${item.accentBorder} bg-surface p-6 transition-shadow duration-150 ease-out hover:shadow-[0_2px_6px_rgba(17,24,39,0.06)] lg:grid-cols-12 lg:items-center`}
             >
               <div className="lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-3 text-sm">

@@ -4,7 +4,7 @@ import Button from "../ui/Button";
 
 export default function Hero() {
   return (
-    <section id="top" className="bg-page py-12 sm:py-16 lg:py-24">
+    <section id="top" className="border-b border-line bg-accent-tint py-12 sm:py-16 lg:py-24">
       <Container>
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left 7 columns: Editorial Headline, 1 Primary CTA, Tabular Facts */}
