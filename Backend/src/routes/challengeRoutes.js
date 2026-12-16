@@ -1,15 +1,21 @@
 import { Router } from "express";
 import {
-  getCategories,
+  addChallenge,
+  editChallenge,
+  getChallengeById,
   getChallenges,
   getDashboard,
+  removeChallenge,
 } from "../controllers/challengeController.js";
-import { protect } from "../middleware/authMiddleware.js";
+import { protect, requireRole } from "../middleware/authMiddleware.js";
 
 const router = Router();
 
 router.get("/dashboard", protect, getDashboard);
-router.get("/categories", protect, getCategories);
 router.get("/challenges", protect, getChallenges);
+router.get("/challenges/:id", protect, getChallengeById);
+router.post("/challenges", protect, requireRole("admin"), addChallenge);
+router.put("/challenges/:id", protect, requireRole("admin"), editChallenge);
+router.delete("/challenges/:id", protect, requireRole("admin"), removeChallenge);
 
 export default router;

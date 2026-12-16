@@ -6,6 +6,7 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js";
+import categoryRoutes from "./src/routes/categoryRoutes.js";
 import challengeRoutes from "./src/routes/challengeRoutes.js";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
@@ -26,9 +27,20 @@ const app = express();
 const PORT = Number(process.env.PORT) || 8000;
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
 
+const ALLOWED_ORIGINS = [
+  CLIENT_URL,
+  "http://localhost:5173",
+  "http://localhost:5174",
+];
+
 app.use(
   cors({
-    origin: CLIENT_URL,
+    origin(origin, callback) {
+      if (!origin || ALLOWED_ORIGINS.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   }),
 );
@@ -54,12 +66,13 @@ app.get("/api/health", async (req, res) => {
 app.get("/api/about", (req, res) => {
   res.json({
     project: "SkillArena",
-    version: "1.2.0",
-    sprint: 3,
+    version: "1.3.0",
+    sprint: 4,
   });
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/categories", categoryRoutes);
 app.use("/api", challengeRoutes);
 
 app.use(notFound);

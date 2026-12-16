@@ -3,49 +3,43 @@ import Container from "../layout/Container";
 const steps = [
   {
     number: "01",
-    title: "Prompt drops daily",
-    text: "A new challenge opens with concrete technical requirements and downloadable PDF specification documents.",
+    title: "Pick an open brief",
+    text: "Read the technical constraints, difficulty, and point value before the 24-hour window closes.",
   },
   {
     number: "02",
-    title: "Submit before cutoff",
-    text: "Upload your visual solution, paste keyboard-accessible code, or draft technical documentation.",
+    title: "Submit one entry",
+    text: "Paste a code snippet, write your technical rationale, or attach a visual output. Once voting opens, entries lock.",
   },
   {
     number: "03",
-    title: "Blind community voting",
-    text: "Every participant receives 3 votes. Creators cannot vote for their own work, preventing artificial vote inflation.",
-  },
-  {
-    number: "04",
-    title: "Automatic title resolution",
-    text: "Rankings calculate at round close. First place takes the category title and climbs the global leaderboard.",
+    title: "Review peers and cast 3 votes",
+    text: "Leave constructive comments on other submissions and vote for up to 3 entries. Self-voting and duplicate votes are blocked at the API level.",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how" className="scroll-mt-16 bg-slate-50 py-14 sm:py-16">
+    <section id="how" className="scroll-mt-16 border-y border-line bg-surface py-16">
       <Container>
-        <div className="max-w-2xl">
-          <h2 className="text-2xl font-bold text-slate-900">How the daily round works</h2>
-          <p className="mt-1 text-sm text-slate-600">
-            A clean, four-step cadence designed to reward deliberate practice and peer review.
-          </p>
-        </div>
+        <h2 className="text-[28px] font-bold leading-[1.25] text-ink">How a round runs</h2>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 divide-y divide-line border-t border-line">
           {steps.map((step) => (
-            <div
+            <li
               key={step.number}
-              className="rounded-xl border border-slate-200 bg-white p-5"
+              className="grid gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
             >
-              <span className="text-xs font-semibold text-brand-600">{step.number}</span>
-              <h3 className="mt-2 text-sm font-semibold text-slate-900">{step.title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{step.text}</p>
-            </div>
+              <span className="tabular-mono text-sm font-semibold text-muted sm:col-span-2">
+                {step.number}
+              </span>
+              <h3 className="text-[20px] font-semibold leading-[1.35] text-ink sm:col-span-4">
+                {step.title}
+              </h3>
+              <p className="text-base leading-[1.6] text-muted sm:col-span-6">{step.text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </Container>
     </section>
   );

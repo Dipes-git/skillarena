@@ -6,9 +6,12 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Terms from "./pages/Terms";
 import Dashboard from "./pages/Dashboard";
+import Challenges from "./pages/Challenges";
+import AdminPortal from "./pages/AdminPortal";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./Routes/ProtectedRoute";
 import GuestRoute from "./Routes/GuestRoute";
+import AdminRoute from "./Routes/AdminRoute";
 import { api } from "./api/client";
 
 export default function App() {
@@ -27,6 +30,10 @@ export default function App() {
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/challenges" element={<Challenges />} />
+        </Route>
+        <Route element={<AdminRoute />}>
+          <Route path="/admin" element={<AdminPortal />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>

@@ -1,22 +1,23 @@
 import { useEffect, useState } from "react";
-import { Award, Clock, Flame, Layers, Trophy } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import Container from "../components/layout/Container";
-import Card from "../components/ui/Card";
 import Alert from "../components/ui/Alert";
 import { useAuth } from "../hooks/useAuth";
 import { getDashboard } from "../api/dashboard";
 
-const statusStyles = {
-  SUBMISSION: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  VOTING: "border-brand-100 bg-brand-50 text-brand-700",
-  COMPLETED: "border-slate-200 bg-slate-100 text-slate-700",
-};
+const phaseGroups = [
+  { key: "SUBMISSION", label: "Open for Submissions" },
+  { key: "VOTING", label: "In Peer Voting" },
+  { key: "COMPLETED", label: "Completed Archive" },
+];
 
 export default function Dashboard() {
   const { user } = useAuth();
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [activePhase, setActivePhase] = useState("ALL");
 
   useEffect(() => {
     getDashboard()
@@ -34,168 +35,298 @@ export default function Dashboard() {
     my_submissions: 0,
   };
 
+  const visibleGroups =
+    activePhase === "ALL"
+      ? phaseGroups
+      : phaseGroups.filter((g) => g.key === activePhase);
+
   return (
-    <section className="bg-slate-50 py-8 sm:py-12">
-      <Container>
-        <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">
-              SkillArena Dashboard
-            </p>
-            <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
-              Welcome, {user.name}
-            </h1>
-            <p className="mt-1 text-sm text-slate-600">
-              @{user.username} &middot; Role:{" "}
-              <span className="font-medium uppercase text-slate-800">{user.role}</span>{" "}
-              &middot; Account created:{" "}
-              <span className="font-medium text-slate-800">
-                {new Date(user.created_at).toLocaleString()}
-              </span>
-            </p>
-          </div>
-          <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-600">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <span>Connected to PostgreSQL</span>
-          </div>
-        </div>
-
-        {/* User & Platform KPIs */}
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Card className="p-5">
-            <div className="flex items-center justify-between text-slate-500">
-              <span className="text-xs font-medium">Total Points</span>
-              <Trophy size={16} className="text-brand-600" />
-            </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900">{user.points ?? 0} pts</p>
-          </Card>
-
-          <Card className="p-5">
-            <div className="flex items-center justify-between text-slate-500">
-              <span className="text-xs font-medium">Current Streak</span>
-              <Flame size={16} className="text-brand-600" />
-            </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900">{user.streak ?? 0} days</p>
-          </Card>
-
-          <Card className="p-5">
-            <div className="flex items-center justify-between text-slate-500">
-              <span className="text-xs font-medium">Challenge Wins</span>
-              <Award size={16} className="text-brand-600" />
-            </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900">{user.wins ?? 0}</p>
-          </Card>
-
-          <Card className="p-5">
-            <div className="flex items-center justify-between text-slate-500">
-              <span className="text-xs font-medium">Active Rounds</span>
-              <Layers size={16} className="text-brand-600" />
-            </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900">
-              {stats.active_challenges} / {stats.total_challenges}
-            </p>
-          </Card>
-        </div>
-
-        <div className="mt-6">
-          <Alert>{error}</Alert>
-        </div>
-
-        {loading ? (
-          <p className="mt-8 text-sm text-slate-600">Loading challenges from PostgreSQL...</p>
-        ) : (
-          <div className="mt-8 grid gap-8 lg:grid-cols-12">
-            {/* Challenges from Protected API */}
-            <div className="lg:col-span-8">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-lg font-bold text-slate-900">Challenges</h2>
-                  <p className="text-xs text-slate-600">
-                    Loaded live from the protected PostgreSQL API route (`/api/dashboard`).
-                  </p>
-                </div>
-                <span className="text-xs font-medium text-slate-500">
-                  {stats.total_submissions} total submissions
+    <div className="bg-page">
+      {/* Editorial Workspace Header Band */}
+      <section className="border-b border-line bg-hero-tint">
+        <Container className="py-8 sm:py-10">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <h1 className="text-[28px] font-bold tracking-tight text-ink sm:text-[34px]">
+                {user.name}
+              </h1>
+              <p className="mt-1 text-sm text-muted">
+                @{user.username} &middot;{" "}
+                <span className="font-semibold uppercase text-ink">{user.role}</span>{" "}
+                &middot; Joined{" "}
+                <span className="tabular-mono text-ink">
+                  {new Date(user.created_at).toLocaleString()}
                 </span>
-              </div>
-
-              <div className="mt-4 grid gap-4">
-                {challenges.map((ch) => (
-                  <Card key={ch.id} className="p-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-700">
-                          {ch.category_name || "General"}
-                        </span>
-                        <span className="text-xs font-medium text-slate-500">
-                          {ch.difficulty} &middot; +{ch.point_value} pts
-                        </span>
-                      </div>
-                      <span
-                        className={`rounded-md border px-2.5 py-0.5 text-xs font-semibold ${
-                          statusStyles[ch.status] || statusStyles.COMPLETED
-                        }`}
-                      >
-                        {ch.status}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3 text-base font-semibold text-slate-900">{ch.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                      {ch.description}
-                    </p>
-
-                    {ch.rules && (
-                      <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
-                        <p className="text-xs font-semibold text-slate-800">Rules:</p>
-                        <p className="mt-0.5 text-xs text-slate-600">{ch.rules}</p>
-                      </div>
-                    )}
-
-                    <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3 text-xs text-slate-500">
-                      <span>{ch.submission_count} submissions</span>
-                      <span className="inline-flex items-center gap-1">
-                        <Clock size={12} />
-                        {ch.deadline_hours > 0 ? `${ch.deadline_hours}h remaining` : "Closed"}
-                      </span>
-                    </div>
-                  </Card>
-                ))}
-              </div>
+              </p>
             </div>
 
-            {/* Leaderboard Sidebar */}
-            <div className="lg:col-span-4">
-              <h2 className="text-lg font-bold text-slate-900">Top Leaderboard</h2>
-              <p className="text-xs text-slate-600">Current standings from PostgreSQL `users`.</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/challenges"
+                className="inline-flex items-center gap-1.5 rounded-[6px] bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+              >
+                Browse challenges
+                <ArrowUpRight size={15} />
+              </Link>
+              {user.role === "admin" && (
+                <Link
+                  to="/admin"
+                  className="inline-flex items-center gap-1.5 rounded-[6px] border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-page"
+                >
+                  Admin portal
+                </Link>
+              )}
+            </div>
+          </div>
 
-              <Card className="mt-4 p-0">
-                <ul className="divide-y divide-slate-200">
-                  {leaderboard.map((member, index) => (
-                    <li
-                      key={member.id}
-                      className="flex items-center justify-between px-4 py-3.5 text-sm"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-slate-100 text-xs font-bold text-slate-700">
-                          #{index + 1}
-                        </span>
-                        <div>
-                          <p className="font-semibold text-slate-900">@{member.username}</p>
-                          <p className="text-xs text-slate-500">
-                            {member.wins} wins &middot; {member.streak}d streak
-                          </p>
+          {/* Integrated Hairline Stat Ledger (No floating KPI cards) */}
+          <dl className="mt-8 grid grid-cols-2 border-t border-line pt-6 sm:grid-cols-4 sm:divide-x sm:divide-line">
+            <div className="pb-4 sm:pb-0 sm:pr-6">
+              <dt className="text-xs font-medium text-muted">Total points</dt>
+              <dd className="tabular-mono mt-1 text-2xl font-bold text-ink">
+                {(user.points ?? 0).toLocaleString()}
+                <span className="ml-1 text-sm font-normal text-muted">pts</span>
+              </dd>
+            </div>
+
+            <div className="pb-4 sm:px-6 sm:pb-0">
+              <dt className="text-xs font-medium text-muted">Current streak</dt>
+              <dd className="tabular-mono mt-1 text-2xl font-bold text-ink">
+                {user.streak ?? 0}
+                <span className="ml-1 text-sm font-normal text-muted">days</span>
+              </dd>
+            </div>
+
+            <div className="pt-2 sm:px-6 sm:pt-0">
+              <dt className="text-xs font-medium text-muted">Challenge wins</dt>
+              <dd className="tabular-mono mt-1 text-2xl font-bold text-ink">
+                {user.wins ?? 0}
+              </dd>
+            </div>
+
+            <div className="pt-2 sm:pl-6 sm:pt-0">
+              <dt className="text-xs font-medium text-muted">Active rounds</dt>
+              <dd className="tabular-mono mt-1 text-2xl font-bold text-ink">
+                {stats.active_challenges}
+                <span className="text-base font-normal text-muted">
+                  {" "}
+                  / {stats.total_challenges}
+                </span>
+              </dd>
+            </div>
+          </dl>
+        </Container>
+      </section>
+
+      {/* Main Asymmetric Workspace */}
+      <section className="py-8 sm:py-12">
+        <Container>
+          {error && (
+            <div className="mb-6">
+              <Alert>{error}</Alert>
+            </div>
+          )}
+
+          {loading ? (
+            <p className="text-sm text-muted">Loading workspace from PostgreSQL...</p>
+          ) : (
+            <div className="grid gap-10 lg:grid-cols-12">
+              {/* Left 8 Cols: Editorial Challenge Ledger */}
+              <div className="lg:col-span-8">
+                {/* Phase Filter Underline Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line">
+                  <div className="flex flex-wrap gap-6" role="tablist">
+                    {[
+                      { key: "ALL", label: `All (${challenges.length})` },
+                      ...phaseGroups.map((g) => ({
+                        key: g.key,
+                        label: `${g.label} (${challenges.filter((c) => c.status === g.key).length})`,
+                      })),
+                    ].map((tab) => {
+                      const active = activePhase === tab.key;
+                      return (
+                        <button
+                          key={tab.key}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => setActivePhase(tab.key)}
+                          className={`cursor-pointer border-b-2 pb-3 text-sm transition-colors ${
+                            active
+                              ? "border-accent font-semibold text-ink"
+                              : "border-transparent text-muted hover:text-ink"
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Grouped Phase Sections */}
+                <div className="mt-6 space-y-8">
+                  {visibleGroups.map((group) => {
+                    const items = challenges.filter((ch) => ch.status === group.key);
+                    if (items.length === 0) return null;
+
+                    return (
+                      <div key={group.key}>
+                        <div className="mb-3 flex items-baseline justify-between">
+                          <h2 className="text-base font-bold text-ink">{group.label}</h2>
+                          <span className="tabular-mono text-xs text-muted">
+                            {items.length} {items.length === 1 ? "round" : "rounds"}
+                          </span>
+                        </div>
+
+                        <div className="overflow-hidden rounded-[10px] border border-line bg-surface divide-y divide-line">
+                          {items.map((ch) => (
+                            <article
+                              key={ch.id}
+                              style={{ borderLeftColor: ch.category_color || "#005F73" }}
+                              className="border-l-4 px-5 py-5 transition-colors hover:bg-page/60"
+                            >
+                              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+                                    <span className="font-semibold text-ink">
+                                      {ch.category_name || "General"}
+                                    </span>
+                                    <span>&middot;</span>
+                                    <span>{ch.difficulty}</span>
+                                    <span>&middot;</span>
+                                    <span className="tabular-mono font-medium text-accent">
+                                      +{ch.point_value} pts
+                                    </span>
+                                  </div>
+
+                                  <h3 className="mt-1.5 text-base font-bold text-ink">
+                                    {ch.title}
+                                  </h3>
+
+                                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                                    {ch.description}
+                                  </p>
+
+                                  {ch.rules && (
+                                    <p className="mt-2.5 text-xs leading-relaxed text-muted">
+                                      <span className="font-semibold text-ink">Rules: </span>
+                                      {ch.rules}
+                                    </p>
+                                  )}
+                                </div>
+
+                                <div className="tabular-mono flex shrink-0 items-center justify-between gap-4 border-t border-line pt-3 text-xs text-muted sm:w-36 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0 sm:text-right">
+                                  <div>
+                                    <p className="font-semibold text-ink">
+                                      {ch.deadline_hours > 0
+                                        ? `${ch.deadline_hours}h left`
+                                        : "Closed"}
+                                    </p>
+                                    <p className="mt-0.5">
+                                      {ch.submission_count}{" "}
+                                      {ch.submission_count === 1 ? "entry" : "entries"}
+                                    </p>
+                                  </div>
+                                  <Link
+                                    to="/challenges"
+                                    className="font-sans text-xs font-semibold text-accent hover:underline"
+                                  >
+                                    Open brief &rarr;
+                                  </Link>
+                                </div>
+                              </div>
+                            </article>
+                          ))}
                         </div>
                       </div>
-                      <span className="font-bold text-brand-600">{member.points} pts</span>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Right 4 Cols: Standings Ledger + Account Record */}
+              <aside className="space-y-8 lg:col-span-4">
+                {/* Standings Table */}
+                <div className="overflow-hidden rounded-[10px] border border-line bg-surface">
+                  <div className="flex items-center justify-between bg-[#003844] px-5 py-3.5 text-white">
+                    <h2 className="text-sm font-bold tracking-tight">Standings</h2>
+                    <span className="tabular-mono text-xs text-white/75">Top 5</span>
+                  </div>
+
+                  <table className="w-full text-left text-sm">
+                    <thead className="border-b border-line bg-page text-xs text-muted">
+                      <tr>
+                        <th className="py-2.5 pl-5 pr-2 font-medium">#</th>
+                        <th className="px-2 py-2.5 font-medium">Member</th>
+                        <th className="py-2.5 pl-2 pr-5 text-right font-medium">Points</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {leaderboard.map((member, index) => {
+                        const isMe = member.username === user.username;
+                        return (
+                          <tr
+                            key={member.id}
+                            className={isMe ? "bg-hero-tint/70" : "bg-surface"}
+                          >
+                            <td className="tabular-mono py-3 pl-5 pr-2 text-xs font-semibold text-muted">
+                              {String(index + 1).padStart(2, "0")}
+                            </td>
+                            <td className="px-2 py-3">
+                              <p className="font-semibold text-ink">
+                                @{member.username}
+                                {isMe && (
+                                  <span className="ml-1.5 text-xs font-normal text-accent">
+                                    (you)
+                                  </span>
+                                )}
+                              </p>
+                              <p className="tabular-mono text-xs text-muted">
+                                {member.wins}W &middot; {member.streak}d streak
+                              </p>
+                            </td>
+                            <td className="tabular-mono py-3 pl-2 pr-5 text-right font-bold text-ink">
+                              {member.points}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Account Record Ledger */}
+                <div className="rounded-[10px] border border-line bg-surface p-5">
+                  <h2 className="text-sm font-bold text-ink">Account Record</h2>
+                  <dl className="mt-3 divide-y divide-line text-xs">
+                    <div className="flex items-center justify-between py-2.5">
+                      <dt className="text-muted">Full name</dt>
+                      <dd className="font-medium text-ink">{user.name}</dd>
+                    </div>
+                    <div className="flex items-center justify-between py-2.5">
+                      <dt className="text-muted">Role</dt>
+                      <dd className="font-semibold uppercase text-ink">{user.role}</dd>
+                    </div>
+                    <div className="flex items-center justify-between py-2.5">
+                      <dt className="text-muted">Created</dt>
+                      <dd className="tabular-mono text-right text-ink">
+                        {new Date(user.created_at).toLocaleString()}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between py-2.5">
+                      <dt className="text-muted">Platform entries</dt>
+                      <dd className="tabular-mono font-medium text-ink">
+                        {stats.total_submissions} total ({stats.my_submissions} yours)
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </aside>
             </div>
-          </div>
-        )}
-      </Container>
-    </section>
+          )}
+        </Container>
+      </section>
+    </div>
   );
 }

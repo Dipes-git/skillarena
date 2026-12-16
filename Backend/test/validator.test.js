@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateLogin, validateRegister } from "../src/utils/validator.js";
+import {
+  validateCategory,
+  validateChallenge,
+  validateLogin,
+  validateRegister,
+} from "../src/utils/validator.js";
 
 test("registration validation accepts valid data", () => {
   assert.equal(
@@ -60,5 +65,41 @@ test("login validation supports email or username and rejects invalid values", (
   assert.equal(
     validateLogin({ email_or_username: "alex_craft", password: "secret" }),
     null,
+  );
+});
+
+test("category validation accepts valid payloads and rejects bad color or name", () => {
+  assert.equal(
+    validateCategory({
+      name: "System Design",
+      description: "Architecture and scaling tasks",
+      color: "#1d4ed8",
+    }),
+    null,
+  );
+  assert.match(validateCategory({ name: "A", color: "#1d4ed8" }), /Category name/);
+  assert.match(validateCategory({ name: "Cloud", color: "blue" }), /hex code/);
+});
+
+test("challenge validation enforces required fields and allowed enums", () => {
+  assert.equal(
+    validateChallenge({
+      title: "Build a Rate Limiter",
+      description: "Implement a sliding-window rate limiter in Express.",
+      difficulty: "Advanced",
+      point_value: 20,
+      status: "SUBMISSION",
+      deadline_hours: 24,
+    }),
+    null,
+  );
+  assert.match(validateChallenge({ title: "Hi", description: "Too short" }), /title/);
+  assert.match(
+    validateChallenge({
+      title: "Valid Title",
+      description: "Valid long description here",
+      difficulty: "Extreme",
+    }),
+    /Difficulty/,
   );
 });
