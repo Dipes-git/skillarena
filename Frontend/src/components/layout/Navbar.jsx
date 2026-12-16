@@ -82,8 +82,8 @@ export default function Navbar() {
             <>
               <span className="text-sm text-teal-100">
                 {user.name}{" "}
-                <span className="tabular-mono rounded-[6px] border border-accent bg-accent px-2 py-1 text-xs font-semibold uppercase text-white">
-                  {user.role}
+                <span className="tabular-mono text-xs text-teal-200/80">
+                  ({user.role})
                 </span>
               </span>
               <button

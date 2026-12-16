@@ -1,7 +1,5 @@
 import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
-import { ShieldAlert } from "lucide-react";
 import Container from "../components/layout/Container";
-import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 
@@ -10,7 +8,7 @@ export default function AdminRoute() {
   const location = useLocation();
 
   if (loading) {
-    return <p className="p-10 text-center text-sm text-slate-600">Loading...</p>;
+    return <p className="p-10 text-center text-sm text-muted">Loading...</p>;
   }
 
   if (!user) {
@@ -19,21 +17,16 @@ export default function AdminRoute() {
 
   if (user.role !== "admin") {
     return (
-      <section className="bg-slate-50 py-16">
+      <section className="bg-page py-16">
         <Container className="max-w-lg">
-          <Card className="text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-red-600">
-              <ShieldAlert size={22} />
-            </div>
-            <h1 className="mt-4 text-xl font-bold text-slate-900">
-              Access Denied (Admin Only)
-            </h1>
-            <p className="mt-2 text-sm text-slate-600">
-              Your account role is <span className="font-semibold uppercase">{user.role}</span>.
-              Role-Based Access Control (RBAC) restricts challenge and category management to
-              administrators.
+          <div className="rounded-[10px] border border-line border-l-4 border-l-red-700 bg-surface p-8">
+            <p className="tabular-mono text-xs font-semibold text-red-700">403 Forbidden</p>
+            <h1 className="mt-2 text-xl font-bold text-ink">Admin access required</h1>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Your account role is <span className="font-semibold text-ink">{user.role}</span>.
+              Challenge and category management is restricted to administrator accounts.
             </p>
-            <div className="mt-6 flex justify-center gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Button as={Link} to="/dashboard">
                 Back to Dashboard
               </Button>
@@ -41,7 +34,7 @@ export default function AdminRoute() {
                 Browse Challenges
               </Button>
             </div>
-          </Card>
+          </div>
         </Container>
       </section>
     );

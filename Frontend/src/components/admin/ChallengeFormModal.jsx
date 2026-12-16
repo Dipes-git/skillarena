@@ -4,6 +4,9 @@ import Alert from "../ui/Alert";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 
+const fieldClass =
+  "min-h-11 rounded-[6px] border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20";
+
 export default function ChallengeFormModal({
   initialData,
   categories,
@@ -61,16 +64,16 @@ export default function ChallengeFormModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-      <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-xl border border-slate-200 bg-white">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-          <h2 className="text-base font-semibold text-slate-900">
-            {isEditing ? "Edit Challenge" : "Add New Challenge"}
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#003844]/50 p-4">
+      <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[10px] border border-line bg-surface">
+        <div className="flex items-center justify-between border-b border-line bg-hero-tint/60 px-6 py-4">
+          <h2 className="text-base font-bold text-ink">
+            {isEditing ? "Edit Challenge" : "Add Challenge"}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="cursor-pointer rounded-[6px] p-1 text-muted hover:bg-page hover:text-ink"
             aria-label="Close modal"
           >
             <X size={18} />
@@ -91,7 +94,7 @@ export default function ChallengeFormModal({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="ch-category" className="text-sm font-medium text-slate-700">
+              <label htmlFor="ch-category" className="text-sm font-medium text-ink">
                 Category
               </label>
               <select
@@ -99,7 +102,7 @@ export default function ChallengeFormModal({
                 name="category_id"
                 value={form.category_id}
                 onChange={handleChange}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+                className={fieldClass}
               >
                 <option value="">Uncategorized</option>
                 {categories.map((cat) => (
@@ -111,7 +114,7 @@ export default function ChallengeFormModal({
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="ch-difficulty" className="text-sm font-medium text-slate-700">
+              <label htmlFor="ch-difficulty" className="text-sm font-medium text-ink">
                 Difficulty
               </label>
               <select
@@ -119,7 +122,7 @@ export default function ChallengeFormModal({
                 name="difficulty"
                 value={form.difficulty}
                 onChange={handleChange}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+                className={fieldClass}
               >
                 <option value="Beginner">Beginner</option>
                 <option value="Intermediate">Intermediate</option>
@@ -150,7 +153,7 @@ export default function ChallengeFormModal({
               onChange={handleChange}
             />
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="ch-status" className="text-sm font-medium text-slate-700">
+              <label htmlFor="ch-status" className="text-sm font-medium text-ink">
                 Phase Status
               </label>
               <select
@@ -158,7 +161,7 @@ export default function ChallengeFormModal({
                 name="status"
                 value={form.status}
                 onChange={handleChange}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+                className={fieldClass}
               >
                 <option value="SUBMISSION">SUBMISSION</option>
                 <option value="VOTING">VOTING</option>
@@ -168,22 +171,22 @@ export default function ChallengeFormModal({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="ch-desc" className="text-sm font-medium text-slate-700">
+            <label htmlFor="ch-desc" className="text-sm font-medium text-ink">
               Description
             </label>
             <textarea
               id="ch-desc"
               name="description"
               rows={3}
-              placeholder="Explain what developers should build or design..."
+              placeholder="Explain what participants should build or design..."
               value={form.description}
               onChange={handleChange}
-              className="rounded-lg border border-slate-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+              className="rounded-[6px] border border-line bg-surface p-3 text-sm text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="ch-rules" className="text-sm font-medium text-slate-700">
+            <label htmlFor="ch-rules" className="text-sm font-medium text-ink">
               Rules &amp; Constraints
             </label>
             <textarea
@@ -193,11 +196,11 @@ export default function ChallengeFormModal({
               placeholder="Submission format, resolution, or technical constraints..."
               value={form.rules}
               onChange={handleChange}
-              className="rounded-lg border border-slate-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+              className="rounded-[6px] border border-line bg-surface p-3 text-sm text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
             />
           </div>
 
-          <div className="flex justify-end gap-2.5 border-t border-slate-200 pt-4">
+          <div className="flex justify-end gap-2.5 border-t border-line pt-4">
             <Button type="button" variant="outline" onClick={onClose}>
               Cancel
             </Button>

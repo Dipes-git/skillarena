@@ -1,13 +1,12 @@
 # SkillArena
 
-A developer skill assessment and peer evaluation web application built with **React (Vite)**, **Node.js + Express v5**, and **PostgreSQL**.
+SkillArena is a daily skill challenge and peer evaluation web application built with React (Vite), Node.js + Express, and PostgreSQL.
 
 ## Project Structure
 
-- `Backend/` — Express v5 REST API, PostgreSQL schema/migrations, JWT HTTP-only cookie auth, `node --test` suite
-- `Frontend/` — React + Vite single-page client
-- `0.0-notes/` — Development notes and commit conventions
-- `SPRINT_PLAN.md` — 8-sprint individual project roadmap
+- `Backend/`: Express REST API, PostgreSQL database setup, JWT HTTP-only cookie authentication, RBAC middleware, and tests
+- `Frontend/`: React + Vite client with React Router and Tailwind CSS
+- `0.0-notes/`: Development notes and commit conventions
 
 ## Run Locally
 
@@ -15,10 +14,10 @@ A developer skill assessment and peer evaluation web application built with **Re
 ```bash
 cd Backend
 npm install
-# Configure Backend/.env (copy from .env.example if needed)
+# Configure Backend/.env from .env.example
 npm run dev
 ```
-Runs on `http://localhost:8000` by default and initializes the configured PostgreSQL database (`skillarena_db`) and tables on startup.
+Runs on `http://localhost:8000` by default and initializes `skillarena_db` tables on startup.
 
 ### Frontend
 ```bash

@@ -9,7 +9,7 @@ export default function CategoryFormModal({ initialData, onClose, onSave }) {
   const [form, setForm] = useState({
     name: initialData?.name || "",
     description: initialData?.description || "",
-    color: initialData?.color || "#1d4ed8",
+    color: initialData?.color || "#005F73",
   });
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -42,16 +42,16 @@ export default function CategoryFormModal({ initialData, onClose, onSave }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-          <h2 className="text-base font-semibold text-slate-900">
-            {isEditing ? "Edit Category" : "Add New Category"}
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#003844]/50 p-4">
+      <div className="w-full max-w-md rounded-[10px] border border-line bg-surface">
+        <div className="flex items-center justify-between border-b border-line bg-hero-tint/60 px-6 py-4">
+          <h2 className="text-base font-bold text-ink">
+            {isEditing ? "Edit Category" : "Add Category"}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="cursor-pointer rounded-[6px] p-1 text-muted hover:bg-page hover:text-ink"
             aria-label="Close modal"
           >
             <X size={18} />
@@ -71,7 +71,7 @@ export default function CategoryFormModal({ initialData, onClose, onSave }) {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="cat-desc" className="text-sm font-medium text-slate-700">
+            <label htmlFor="cat-desc" className="text-sm font-medium text-ink">
               Description
             </label>
             <textarea
@@ -81,13 +81,13 @@ export default function CategoryFormModal({ initialData, onClose, onSave }) {
               placeholder="Skills covered by this category..."
               value={form.description}
               onChange={handleChange}
-              className="rounded-lg border border-slate-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+              className="rounded-[6px] border border-line bg-surface p-3 text-sm text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
             />
           </div>
 
           <div className="flex items-center gap-3">
-            <label htmlFor="cat-color" className="text-sm font-medium text-slate-700">
-              Badge Color
+            <label htmlFor="cat-color" className="text-sm font-medium text-ink">
+              Accent Color
             </label>
             <input
               id="cat-color"
@@ -95,12 +95,12 @@ export default function CategoryFormModal({ initialData, onClose, onSave }) {
               type="color"
               value={form.color}
               onChange={handleChange}
-              className="h-10 w-14 cursor-pointer rounded-md border border-slate-300 bg-white p-1"
+              className="h-10 w-14 cursor-pointer rounded-[6px] border border-line bg-surface p-1"
             />
-            <span className="font-mono text-xs text-slate-500">{form.color}</span>
+            <span className="tabular-mono text-xs text-muted">{form.color}</span>
           </div>
 
-          <div className="flex justify-end gap-2.5 border-t border-slate-200 pt-4">
+          <div className="flex justify-end gap-2.5 border-t border-line pt-4">
             <Button type="button" variant="outline" onClick={onClose}>
               Cancel
             </Button>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { Layers, Pencil, Plus, Shield, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import Container from "../components/layout/Container";
-import Card from "../components/ui/Card";
 import Alert from "../components/ui/Alert";
 import Button from "../components/ui/Button";
 import ChallengeFormModal from "../components/admin/ChallengeFormModal";
@@ -22,7 +21,7 @@ import {
 const statusTextStyles = {
   SUBMISSION: "text-teal-700",
   VOTING: "text-amber-700",
-  COMPLETED: "text-slate-600",
+  COMPLETED: "text-muted",
 };
 
 export default function AdminPortal() {
@@ -67,10 +66,10 @@ export default function AdminPortal() {
     setSuccess("");
     if (challengeModal.data?.id) {
       await updateChallenge(challengeModal.data.id, payload);
-      setSuccess("Challenge updated successfully.");
+      setSuccess("Challenge updated.");
     } else {
       await createChallenge(payload);
-      setSuccess("New challenge created in PostgreSQL.");
+      setSuccess("Challenge created.");
     }
     setChallengeModal({ open: false, data: null });
     await loadAll();
@@ -93,10 +92,10 @@ export default function AdminPortal() {
     setSuccess("");
     if (categoryModal.data?.id) {
       await updateCategory(categoryModal.data.id, payload);
-      setSuccess("Category updated successfully.");
+      setSuccess("Category updated.");
     } else {
       await createCategory(payload);
-      setSuccess("New category created in PostgreSQL.");
+      setSuccess("Category created.");
     }
     setCategoryModal({ open: false, data: null });
     await loadAll();
@@ -115,221 +114,232 @@ export default function AdminPortal() {
   }
 
   return (
-    <section className="bg-slate-50 py-8 sm:py-12">
-      <Container>
-        <div className="border-b border-line pb-6">
-          <h1 className="text-[28px] font-bold text-ink sm:text-3xl">
-            Admin Management Portal
-          </h1>
-          <p className="mt-1 text-sm text-muted">
-            Role-Based Access Control (Admin only) &middot; Full CRUD for SkillArena Challenges
-            and Categories.
-          </p>
-        </div>
+    <div className="bg-page">
+      {/* Header Band */}
+      <section className="border-b border-line bg-hero-tint py-8 sm:py-10">
+        <Container>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h1 className="text-[28px] font-bold tracking-tight text-ink sm:text-[34px]">
+                Admin Portal
+              </h1>
+              <p className="mt-1 text-sm text-muted">
+                Administrator workspace for creating, updating, and removing challenges and
+                categories.
+              </p>
+            </div>
 
-        {/* Admin Tabs */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-3">
-          <div className="flex flex-wrap gap-2">
+            {activeTab === "challenges" ? (
+              <Button
+                className="gap-1.5"
+                onClick={() => setChallengeModal({ open: true, data: null })}
+              >
+                <Plus size={15} />
+                <span>Add Challenge</span>
+              </Button>
+            ) : (
+              <Button
+                className="gap-1.5"
+                onClick={() => setCategoryModal({ open: true, data: null })}
+              >
+                <Plus size={15} />
+                <span>Add Category</span>
+              </Button>
+            )}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-8 sm:py-10">
+        <Container>
+          {/* Underline Tabs */}
+          <div className="flex flex-wrap gap-6 border-b border-line" role="tablist">
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === "challenges"}
               onClick={() => {
                 setActiveTab("challenges");
                 setSuccess("");
                 setError("");
               }}
-              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+              className={`cursor-pointer border-b-2 pb-3 text-sm transition-colors ${
                 activeTab === "challenges"
-                  ? "bg-brand-50 text-brand-700"
-                  : "text-slate-600 hover:bg-slate-100"
+                  ? "border-accent font-semibold text-ink"
+                  : "border-transparent text-muted hover:text-ink"
               }`}
             >
-              <Shield size={14} />
-              <span>Challenge Management ({challenges.length})</span>
+              Challenges ({challenges.length})
             </button>
 
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === "categories"}
               onClick={() => {
                 setActiveTab("categories");
                 setSuccess("");
                 setError("");
               }}
-              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+              className={`cursor-pointer border-b-2 pb-3 text-sm transition-colors ${
                 activeTab === "categories"
-                  ? "bg-brand-50 text-brand-700"
-                  : "text-slate-600 hover:bg-slate-100"
+                  ? "border-accent font-semibold text-ink"
+                  : "border-transparent text-muted hover:text-ink"
               }`}
             >
-              <Layers size={14} />
-              <span>Category Management ({categories.length})</span>
+              Categories ({categories.length})
             </button>
           </div>
 
-          {activeTab === "challenges" ? (
-            <Button
-              className="min-h-9 gap-1.5 px-3.5 py-1.5 text-xs"
-              onClick={() => setChallengeModal({ open: true, data: null })}
-            >
-              <Plus size={14} />
-              <span>Add New Challenge</span>
-            </Button>
-          ) : (
-            <Button
-              className="min-h-9 gap-1.5 px-3.5 py-1.5 text-xs"
-              onClick={() => setCategoryModal({ open: true, data: null })}
-            >
-              <Plus size={14} />
-              <span>Add New Category</span>
-            </Button>
+          {(error || success) && (
+            <div className="mt-5 space-y-2">
+              <Alert type="error">{error}</Alert>
+              <Alert type="success">{success}</Alert>
+            </div>
           )}
-        </div>
 
-        <div className="mt-5 space-y-2">
-          <Alert type="error">{error}</Alert>
-          <Alert type="success">{success}</Alert>
-        </div>
-
-        {loading ? (
-          <p className="mt-8 text-sm text-slate-600">Loading admin data from PostgreSQL...</p>
-        ) : activeTab === "challenges" ? (
-          <Card className="mt-5 overflow-x-auto p-0">
-            <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <tr>
-                  <th className="px-5 py-3.5">Title</th>
-                  <th className="px-5 py-3.5">Category</th>
-                  <th className="px-5 py-3.5">Difficulty</th>
-                  <th className="px-5 py-3.5">Points</th>
-                  <th className="px-5 py-3.5">Status</th>
-                  <th className="px-5 py-3.5 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {challenges.map((ch) => (
-                  <tr key={ch.id} className="hover:bg-slate-50">
-                    <td className="px-5 py-3.5 font-medium text-slate-900">{ch.title}</td>
-                    <td className="px-5 py-3.5 text-slate-600">
-                      {ch.category_name || "Uncategorized"}
-                    </td>
-                    <td className="px-5 py-3.5 text-slate-600">{ch.difficulty}</td>
-                    <td className="px-5 py-3.5 font-medium text-slate-800">+{ch.point_value}</td>
-                    <td className="px-5 py-3.5">
-                      <span
-                        className={`tabular-mono text-xs font-semibold ${
-                          statusTextStyles[ch.status] || statusTextStyles.COMPLETED
-                        }`}
-                      >
-                        {ch.status}
-                      </span>
-                    </td>
-                    <td className="px-5 py-3.5 text-right">
-                      <div className="inline-flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setChallengeModal({ open: true, data: ch })}
-                          className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
-                        >
-                          <Pencil size={12} />
-                          Edit
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteChallenge(ch)}
-                          className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-100"
-                        >
-                          <Trash2 size={12} />
-                          Delete
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                {challenges.length === 0 && (
+          {loading ? (
+            <p className="mt-8 text-sm text-muted">Loading records from PostgreSQL...</p>
+          ) : activeTab === "challenges" ? (
+            <div className="mt-6 overflow-x-auto rounded-[10px] border border-line bg-surface">
+              <table className="w-full min-w-[680px] text-left text-sm">
+                <thead className="bg-[#003844] text-xs font-semibold text-white">
                   <tr>
-                    <td colSpan={6} className="px-5 py-8 text-center text-slate-500">
-                      No challenges found. Click &ldquo;Add New Challenge&rdquo; to create one.
-                    </td>
+                    <th className="px-5 py-3.5">Title</th>
+                    <th className="px-5 py-3.5">Category</th>
+                    <th className="px-5 py-3.5">Difficulty</th>
+                    <th className="px-5 py-3.5">Points</th>
+                    <th className="px-5 py-3.5">Phase</th>
+                    <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
-                )}
-              </tbody>
-            </table>
-          </Card>
-        ) : (
-          <Card className="mt-5 overflow-x-auto p-0">
-            <table className="w-full min-w-[600px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <tr>
-                  <th className="px-5 py-3.5">Category</th>
-                  <th className="px-5 py-3.5">Description</th>
-                  <th className="px-5 py-3.5">Challenges</th>
-                  <th className="px-5 py-3.5 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {categories.map((cat) => (
-                  <tr key={cat.id} className="hover:bg-slate-50">
-                    <td className="px-5 py-3.5">
-                      <div className="flex items-center gap-2.5">
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {challenges.map((ch) => (
+                    <tr key={ch.id} className="hover:bg-page/60">
+                      <td className="px-5 py-3.5 font-semibold text-ink">{ch.title}</td>
+                      <td className="px-5 py-3.5 text-muted">
+                        {ch.category_name || "Uncategorized"}
+                      </td>
+                      <td className="px-5 py-3.5 text-muted">{ch.difficulty}</td>
+                      <td className="tabular-mono px-5 py-3.5 font-medium text-ink">
+                        +{ch.point_value}
+                      </td>
+                      <td className="px-5 py-3.5">
                         <span
-                          className="h-3 w-3 rounded-full"
-                          style={{ backgroundColor: cat.color }}
-                        />
-                        <span className="font-semibold text-slate-900">{cat.name}</span>
-                      </div>
-                    </td>
-                    <td className="px-5 py-3.5 text-slate-600">{cat.description || "—"}</td>
-                    <td className="px-5 py-3.5 text-slate-600">{cat.challenge_count ?? 0}</td>
-                    <td className="px-5 py-3.5 text-right">
-                      <div className="inline-flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setCategoryModal({ open: true, data: cat })}
-                          className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                          className={`tabular-mono text-xs font-semibold ${
+                            statusTextStyles[ch.status] || statusTextStyles.COMPLETED
+                          }`}
                         >
-                          <Pencil size={12} />
-                          Edit
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteCategory(cat)}
-                          className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-100"
-                        >
-                          <Trash2 size={12} />
-                          Delete
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                {categories.length === 0 && (
+                          {ch.status}
+                        </span>
+                      </td>
+                      <td className="px-5 py-3.5 text-right">
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setChallengeModal({ open: true, data: ch })}
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-page"
+                          >
+                            <Pencil size={12} />
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteChallenge(ch)}
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-100"
+                          >
+                            <Trash2 size={12} />
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                  {challenges.length === 0 && (
+                    <tr>
+                      <td colSpan={6} className="px-5 py-8 text-center text-muted">
+                        No challenges found. Click Add Challenge to create one.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="mt-6 overflow-x-auto rounded-[10px] border border-line bg-surface">
+              <table className="w-full min-w-[600px] text-left text-sm">
+                <thead className="bg-[#003844] text-xs font-semibold text-white">
                   <tr>
-                    <td colSpan={4} className="px-5 py-8 text-center text-slate-500">
-                      No categories found. Click &ldquo;Add New Category&rdquo; to create one.
-                    </td>
+                    <th className="px-5 py-3.5">Category</th>
+                    <th className="px-5 py-3.5">Description</th>
+                    <th className="px-5 py-3.5">Challenges</th>
+                    <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
-                )}
-              </tbody>
-            </table>
-          </Card>
-        )}
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {categories.map((cat) => (
+                    <tr
+                      key={cat.id}
+                      style={{ borderLeftColor: cat.color || "#005F73" }}
+                      className="border-l-4 hover:bg-page/60"
+                    >
+                      <td className="px-5 py-3.5 font-semibold text-ink">{cat.name}</td>
+                      <td className="px-5 py-3.5 text-muted">{cat.description || "-"}</td>
+                      <td className="tabular-mono px-5 py-3.5 text-muted">
+                        {cat.challenge_count ?? 0}
+                      </td>
+                      <td className="px-5 py-3.5 text-right">
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setCategoryModal({ open: true, data: cat })}
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-page"
+                          >
+                            <Pencil size={12} />
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteCategory(cat)}
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-100"
+                          >
+                            <Trash2 size={12} />
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                  {categories.length === 0 && (
+                    <tr>
+                      <td colSpan={4} className="px-5 py-8 text-center text-muted">
+                        No categories found. Click Add Category to create one.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
 
-        {challengeModal.open && (
-          <ChallengeFormModal
-            initialData={challengeModal.data}
-            categories={categories}
-            onClose={() => setChallengeModal({ open: false, data: null })}
-            onSave={handleSaveChallenge}
-          />
-        )}
+          {challengeModal.open && (
+            <ChallengeFormModal
+              initialData={challengeModal.data}
+              categories={categories}
+              onClose={() => setChallengeModal({ open: false, data: null })}
+              onSave={handleSaveChallenge}
+            />
+          )}
 
-        {categoryModal.open && (
-          <CategoryFormModal
-            initialData={categoryModal.data}
-            onClose={() => setCategoryModal({ open: false, data: null })}
-            onSave={handleSaveCategory}
-          />
-        )}
-      </Container>
-    </section>
+          {categoryModal.open && (
+            <CategoryFormModal
+              initialData={categoryModal.data}
+              onClose={() => setCategoryModal({ open: false, data: null })}
+              onSave={handleSaveCategory}
+            />
+          )}
+        </Container>
+      </section>
+    </div>
   );
 }
