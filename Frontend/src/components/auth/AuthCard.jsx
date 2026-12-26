@@ -28,7 +28,7 @@ export default function AuthCard({ title, subtitle, children }) {
 
   return (
     <div className="bg-page">
-      <div className="mx-auto grid min-h-[calc(100vh-8rem)] max-w-[1200px] lg:grid-cols-12">
+      <div className="mx-auto grid min-h-[calc(100vh-8rem)] max-w-[1440px] 2xl:max-w-[1600px] lg:grid-cols-12">
         {/* Left Editorial Panel (Deep Marine Teal) */}
         <div className="flex flex-col justify-between bg-[#003844] px-6 py-10 text-white sm:px-10 lg:col-span-5 lg:py-14">
           <div>

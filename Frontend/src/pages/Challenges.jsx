@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Clock, Search, Settings, X } from "lucide-react";
+import { Clock, FileText, Search, Settings, X } from "lucide-react";
 import Container from "../components/layout/Container";
 import Card from "../components/ui/Card";
 import Alert from "../components/ui/Alert";
@@ -8,6 +8,7 @@ import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 import { getChallenges } from "../api/challenges";
 import { getCategories } from "../api/categories";
+import { challengeBriefUrl } from "../utils/urls";
 
 const phaseGroups = [
   { key: "SUBMISSION", label: "Open for Submissions" },
@@ -253,7 +254,24 @@ export default function Challenges() {
                   </span>
                 </div>
 
-                <div className="flex justify-end">
+                {activeChallenge.has_brief && (
+                  <div className="border-t border-line pt-4">
+                    <a
+                      href={challengeBriefUrl(activeChallenge.id)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
+                    >
+                      <FileText size={14} />
+                      Open official PDF brief
+                    </a>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap justify-end gap-2.5">
+                  <Button as={Link} to="/submissions">
+                    Submit entry
+                  </Button>
                   <Button variant="outline" onClick={() => setActiveChallenge(null)}>
                     Close
                   </Button>

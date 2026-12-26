@@ -1,5 +1,6 @@
 import Hero from "../components/landing/Hero";
 import ProblemSection from "../components/landing/ProblemSection";
+import ShowcaseGallery from "../components/landing/ShowcaseGallery";
 import ChallengeDirectory from "../components/landing/ChallengeDirectory";
 import HowItWorks from "../components/landing/HowItWorks";
 import ComparisonTable from "../components/landing/ComparisonTable";
@@ -11,6 +12,7 @@ export default function Home() {
     <>
       <Hero />
       <ProblemSection />
+      <ShowcaseGallery />
       <ChallengeDirectory />
       <HowItWorks />
       <ComparisonTable />

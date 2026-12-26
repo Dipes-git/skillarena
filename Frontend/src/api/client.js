@@ -1,21 +1,22 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+export const SERVER_URL = API_URL.replace(/\/api\/?$/, "");
 
 export async function api(path, { method = "GET", body } = {}) {
+  const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
   let response;
 
   try {
     response = await fetch(`${API_URL}${path}`, {
       method,
       credentials: "include",
-      headers: body ? { "Content-Type": "application/json" } : undefined,
-      body: body ? JSON.stringify(body) : undefined,
+      headers: body && !isFormData ? { "Content-Type": "application/json" } : undefined,
+      body: body ? (isFormData ? body : JSON.stringify(body)) : undefined,
     });
   } catch {
     throw new Error("Cannot reach the server. Is the backend running?");
   }
 
   let data;
-
   try {
     data = await response.json();
   } catch {

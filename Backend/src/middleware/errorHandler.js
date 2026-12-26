@@ -3,6 +3,14 @@ export function errorHandler(err, req, res, next) {
     return res.status(400).json({ message: "Invalid JSON in the request body" });
   }
 
+  if (err.name === "MulterError") {
+    const message =
+      err.code === "LIMIT_FILE_SIZE"
+        ? "Uploaded file exceeds the maximum allowed size"
+        : err.message || "Invalid file upload";
+    return res.status(400).json({ message });
+  }
+
   if (err.code === "23505") {
     return res.status(409).json({ message: "Record already exists" });
   }

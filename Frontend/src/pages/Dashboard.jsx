@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import Container from "../components/layout/Container";
+import Avatar from "../components/ui/Avatar";
 import Alert from "../components/ui/Alert";
 import { useAuth } from "../hooks/useAuth";
 import { getDashboard } from "../api/dashboard";
@@ -46,27 +47,42 @@ export default function Dashboard() {
       <section className="border-b border-line bg-hero-tint">
         <Container className="py-8 sm:py-10">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div>
-              <h1 className="text-[28px] font-bold tracking-tight text-ink sm:text-[34px]">
-                {user.name}
-              </h1>
-              <p className="mt-1 text-sm text-muted">
-                @{user.username} &middot;{" "}
-                <span className="font-semibold uppercase text-ink">{user.role}</span>{" "}
-                &middot; Joined{" "}
-                <span className="tabular-mono text-ink">
-                  {new Date(user.created_at).toLocaleString()}
-                </span>
-              </p>
+            <div className="flex items-center gap-4">
+              <Avatar user={user} size="md" />
+              <div>
+                <h1 className="text-[28px] font-bold tracking-tight text-ink sm:text-[34px]">
+                  {user.name}
+                </h1>
+                <p className="mt-1 text-sm text-muted">
+                  @{user.username} &middot;{" "}
+                  <span className="font-semibold uppercase text-ink">{user.role}</span>{" "}
+                  &middot; Joined{" "}
+                  <span className="tabular-mono text-ink">
+                    {new Date(user.created_at).toLocaleString()}
+                  </span>
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                to="/challenges"
+                to="/submissions"
                 className="inline-flex items-center gap-1.5 rounded-[6px] bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
               >
-                Browse challenges
+                Submit entry
                 <ArrowUpRight size={15} />
+              </Link>
+              <Link
+                to="/challenges"
+                className="inline-flex items-center gap-1.5 rounded-[6px] border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-page"
+              >
+                Browse challenges
+              </Link>
+              <Link
+                to="/profile"
+                className="inline-flex items-center gap-1.5 rounded-[6px] border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-page"
+              >
+                Profile
               </Link>
               {user.role === "admin" && (
                 <Link

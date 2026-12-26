@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import Container from "./Container";
+import Avatar from "../ui/Avatar";
 import Button from "../ui/Button";
 import { useAuth } from "../../hooks/useAuth";
 
@@ -49,6 +50,12 @@ export default function Navbar() {
                 <NavLink to="/challenges" className={navLinkClass}>
                   Challenges
                 </NavLink>
+                <NavLink to="/submissions" className={navLinkClass}>
+                  Submissions
+                </NavLink>
+                <NavLink to="/profile" className={navLinkClass}>
+                  Profile
+                </NavLink>
                 {user.role === "admin" && (
                   <NavLink to="/admin" className={navLinkClass}>
                     Admin Portal
@@ -57,6 +64,12 @@ export default function Navbar() {
               </>
             ) : (
               <>
+                <a
+                  href="/#studio"
+                  className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 transition-colors duration-150 ease-out hover:bg-accent hover:text-white"
+                >
+                  Studio
+                </a>
                 <a
                   href="/#open-challenges"
                   className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 transition-colors duration-150 ease-out hover:bg-accent hover:text-white"
@@ -80,16 +93,22 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           {user ? (
             <>
-              <span className="text-sm text-teal-100">
-                {user.name}{" "}
-                <span className="tabular-mono text-xs text-teal-200/80">
-                  ({user.role})
+              <Link
+                to="/profile"
+                className="flex items-center gap-2.5 rounded-[6px] px-2 py-1 text-sm text-teal-100 transition-colors hover:bg-accent hover:text-white"
+              >
+                <Avatar user={user} size="sm" className="border-white/25" />
+                <span>
+                  {user.name}{" "}
+                  <span className="tabular-mono text-xs text-teal-200/80">
+                    ({user.role})
+                  </span>
                 </span>
-              </span>
+              </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="min-h-11 rounded-[6px] border border-teal-200/40 bg-transparent px-3 py-2 text-sm font-semibold text-white transition-colors duration-150 ease-out hover:bg-accent"
+                className="min-h-10 cursor-pointer rounded-[6px] border border-teal-200/40 bg-transparent px-3 py-1.5 text-sm font-semibold text-white transition-colors duration-150 ease-out hover:bg-accent"
               >
                 Log out
               </button>
@@ -138,6 +157,12 @@ export default function Navbar() {
                 <Link to="/challenges" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 hover:bg-accent hover:text-white">
                   Challenges
                 </Link>
+                <Link to="/submissions" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 hover:bg-accent hover:text-white">
+                  Submissions
+                </Link>
+                <Link to="/profile" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 hover:bg-accent hover:text-white">
+                  Profile
+                </Link>
                 {user.role === "admin" && (
                   <Link to="/admin" onClick={closeMenu} className="rounded-[6px] bg-white px-3 py-2 text-sm font-semibold text-nav">
                     Admin Portal
@@ -155,6 +180,9 @@ export default function Navbar() {
               </>
             ) : (
               <>
+                <a href="/#studio" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 hover:bg-accent hover:text-white">
+                  Studio
+                </a>
                 <a href="/#open-challenges" onClick={closeMenu} className="rounded-[6px] px-3 py-2 text-sm font-medium text-teal-100 hover:bg-accent hover:text-white">
                   Open challenges
                 </a>

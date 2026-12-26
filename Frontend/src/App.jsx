@@ -7,6 +7,8 @@ import Register from "./pages/Register";
 import Terms from "./pages/Terms";
 import Dashboard from "./pages/Dashboard";
 import Challenges from "./pages/Challenges";
+import Submissions from "./pages/Submissions";
+import Profile from "./pages/Profile";
 import AdminPortal from "./pages/AdminPortal";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./Routes/ProtectedRoute";
@@ -31,6 +33,8 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/challenges" element={<Challenges />} />
+          <Route path="/submissions" element={<Submissions />} />
+          <Route path="/profile" element={<Profile />} />
         </Route>
         <Route element={<AdminRoute />}>
           <Route path="/admin" element={<AdminPortal />} />
