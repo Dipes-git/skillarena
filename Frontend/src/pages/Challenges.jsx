@@ -9,6 +9,7 @@ import { useAuth } from "../hooks/useAuth";
 import { getChallenges } from "../api/challenges";
 import { getCategories } from "../api/categories";
 import { challengeBriefUrl } from "../utils/urls";
+import { getCategoryCover } from "../utils/categoryMedia";
 
 const phaseGroups = [
   { key: "SUBMISSION", label: "Open for Submissions" },
@@ -161,46 +162,61 @@ export default function Challenges() {
                     </span>
                   </div>
 
-                  <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((ch) => (
-                      <article
-                        key={ch.id}
-                        style={{ borderLeftColor: ch.category_color || "#005F73" }}
-                        className="flex flex-col justify-between rounded-[10px] border border-line border-l-4 bg-surface p-6 transition-shadow duration-150 ease-out hover:shadow-[0_2px_6px_rgba(17,24,39,0.06)]"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2 text-xs text-muted">
-                            <span className="font-semibold text-ink">
-                              {ch.category_name || "General"}
-                            </span>
-                            <span className="tabular-mono">
-                              {ch.difficulty} &middot; +{ch.point_value} pts
-                            </span>
+                  <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {items.map((ch) => {
+                      const cover = getCategoryCover(ch.category_name);
+                      return (
+                        <article
+                          key={ch.id}
+                          style={{ borderLeftColor: ch.category_color || "#005F73" }}
+                          className="flex flex-col overflow-hidden rounded-[10px] border border-line border-l-4 bg-surface transition-shadow duration-150 ease-out hover:shadow-[0_2px_6px_rgba(17,24,39,0.06)]"
+                        >
+                          <img
+                            src={cover.src}
+                            alt={cover.alt}
+                            width="600"
+                            height="360"
+                            loading="lazy"
+                            decoding="async"
+                            className="aspect-[16/9] w-full border-b border-line bg-hero-tint object-cover"
+                          />
+
+                          <div className="flex flex-1 flex-col justify-between p-6">
+                            <div>
+                              <div className="flex items-center justify-between gap-2 text-xs text-muted">
+                                <span className="font-semibold text-ink">
+                                  {ch.category_name || "General"}
+                                </span>
+                                <span className="tabular-mono">
+                                  {ch.difficulty} &middot; +{ch.point_value} pts
+                                </span>
+                              </div>
+
+                              <h3 className="mt-2.5 text-base font-semibold leading-snug text-ink">
+                                {ch.title}
+                              </h3>
+                              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
+                                {ch.description}
+                              </p>
+                            </div>
+
+                            <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
+                              <span className="tabular-mono text-xs text-muted">
+                                {ch.submission_count}{" "}
+                                {ch.submission_count === 1 ? "entry" : "entries"}
+                              </span>
+                              <Button
+                                variant="outline"
+                                className="px-3 py-2 text-xs"
+                                onClick={() => setActiveChallenge(ch)}
+                              >
+                                View Details
+                              </Button>
+                            </div>
                           </div>
-
-                          <h3 className="mt-3 text-base font-semibold leading-snug text-ink">
-                            {ch.title}
-                          </h3>
-                          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
-                            {ch.description}
-                          </p>
-                        </div>
-
-                        <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-                          <span className="tabular-mono text-xs text-muted">
-                            {ch.submission_count}{" "}
-                            {ch.submission_count === 1 ? "entry" : "entries"}
-                          </span>
-                          <Button
-                            variant="outline"
-                            className="px-3 py-2 text-xs"
-                            onClick={() => setActiveChallenge(ch)}
-                          >
-                            View Details
-                          </Button>
-                        </div>
-                      </article>
-                    ))}
+                        </article>
+                      );
+                    })}
                   </div>
                 </div>
               );
@@ -210,8 +226,15 @@ export default function Challenges() {
 
         {/* Challenge Detail Modal */}
         {activeChallenge && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#003844]/50 p-4">
             <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[10px] border border-line bg-surface shadow-[0_12px_28px_rgba(17,24,39,0.12)]">
+              <img
+                src={getCategoryCover(activeChallenge.category_name).src}
+                alt={getCategoryCover(activeChallenge.category_name).alt}
+                width="640"
+                height="320"
+                className="aspect-[16/8] w-full border-b border-line bg-hero-tint object-cover"
+              />
               <div className="flex items-center justify-between border-b border-line px-6 py-4">
                 <p className="text-sm font-semibold text-ink">
                   {activeChallenge.category_name || "General"} &middot;{" "}

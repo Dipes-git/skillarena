@@ -14,6 +14,7 @@ import {
   updateSubmission,
 } from "../api/submissions";
 import { uploadUrl } from "../utils/urls";
+import { getCategoryCover } from "../utils/categoryMedia";
 
 export default function Submissions() {
   const { user } = useAuth();
@@ -145,19 +146,43 @@ export default function Submissions() {
           {loading ? (
             <p className="mt-8 text-sm text-muted">Loading submissions from PostgreSQL...</p>
           ) : submissions.length === 0 ? (
-            <div className="mt-6 rounded-[10px] border border-line bg-surface p-8 text-center">
-              <p className="text-sm font-semibold text-ink">No submissions yet</p>
-              <p className="mt-1 text-sm text-muted">
-                {scope === "mine"
-                  ? "Click New Submission to upload your entry for an active challenge."
-                  : "No community entries have been published yet."}
-              </p>
+            <div className="mt-6 grid items-center gap-6 overflow-hidden rounded-[10px] border border-line bg-surface p-6 md:grid-cols-12">
+              <img
+                src="/gallery/arena-review.jpg"
+                alt="Designers reviewing a project layout together in a sunlit studio"
+                width="640"
+                height="420"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/10] w-full rounded-[6px] border border-line bg-hero-tint object-cover md:col-span-5"
+              />
+              <div className="md:col-span-7">
+                <p className="text-lg font-bold text-ink">No submissions published yet</p>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
+                  {scope === "mine"
+                    ? "Pick an active brief, attach your image or PDF deliverable, and publish your first entry for peer review."
+                    : "No community entries have been published yet. Be the first member to submit."}
+                </p>
+                <Button
+                  className="mt-5 gap-1.5"
+                  disabled={challenges.length === 0}
+                  onClick={() => setModal({ open: true, data: null })}
+                >
+                  <Plus size={15} />
+                  <span>New Submission</span>
+                </Button>
+              </div>
             </div>
           ) : (
             <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {submissions.map((item) => {
                 const canManage = item.user_id === user.id || user.role === "admin";
                 const isPdf = item.media_url?.toLowerCase().endsWith(".pdf");
+                const cover = getCategoryCover(item.category_name);
+                const cardImageSrc =
+                  item.media_url && !isPdf ? uploadUrl(item.media_url) : cover.src;
+                const cardImageAlt =
+                  item.media_url && !isPdf ? item.title : cover.alt;
 
                 return (
                   <article
@@ -165,15 +190,13 @@ export default function Submissions() {
                     style={{ borderLeftColor: item.category_color || "#005F73" }}
                     className="flex flex-col overflow-hidden rounded-[10px] border border-line border-l-4 bg-surface"
                   >
-                    {item.media_url && !isPdf && (
-                      <img
-                        src={uploadUrl(item.media_url)}
-                        alt={item.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="aspect-[16/10] w-full border-b border-line bg-hero-tint object-cover"
-                      />
-                    )}
+                    <img
+                      src={cardImageSrc}
+                      alt={cardImageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] w-full border-b border-line bg-hero-tint object-cover"
+                    />
 
                     <div className="flex flex-1 flex-col p-5">
                       <div className="flex items-center justify-between gap-2 text-xs text-muted">
