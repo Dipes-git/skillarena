@@ -51,12 +51,69 @@ export async function findById(id) {
   return result.rows[0] ?? null;
 }
 
-export async function createUser({ name, username, email, passwordHash }) {
+export async function findAllUsers() {
   const result = await pool.query(
-    `INSERT INTO users (name, username, email, password_hash, bio, points, streak)
-     VALUES ($1, $2, $3, $4, $5, 10, 1)
+    `SELECT ${PUBLIC_COLUMNS},
+       (SELECT COUNT(*)::int FROM submissions s WHERE s.user_id = users.id) AS submission_count
+     FROM users
+     ORDER BY created_at DESC, id DESC`,
+  );
+  return result.rows;
+}
+
+export async function createUser({
+  name,
+  username,
+  email,
+  passwordHash,
+  avatarUrl = "",
+}) {
+  const result = await pool.query(
+    `INSERT INTO users (name, username, email, password_hash, avatar_url, bio, points, streak)
+     VALUES ($1, $2, $3, $4, $5, $6, 10, 1)
      RETURNING ${PUBLIC_COLUMNS}`,
-    [name, username, email, passwordHash, "SkillArena participant"],
+    [name, username, email, passwordHash, avatarUrl, "SkillArena participant"],
   );
   return result.rows[0];
+}
+
+export async function setAvatarUrl(id, avatarUrl) {
+  const result = await pool.query(
+    `UPDATE users
+     SET avatar_url = $2
+     WHERE id = $1
+     RETURNING ${PUBLIC_COLUMNS}`,
+    [id, avatarUrl ?? ""],
+  );
+  return result.rows[0] ?? null;
+}
+
+export async function updateUserProfile(id, { name, bio }) {
+  const result = await pool.query(
+    `UPDATE users
+     SET name = $2, bio = $3
+     WHERE id = $1
+     RETURNING ${PUBLIC_COLUMNS}`,
+    [id, name, bio],
+  );
+  return result.rows[0] ?? null;
+}
+
+export async function updateUserAdminFields(id, { role, status }) {
+  const result = await pool.query(
+    `UPDATE users
+     SET role = $2, status = $3
+     WHERE id = $1
+     RETURNING ${PUBLIC_COLUMNS}`,
+    [id, role, status],
+  );
+  return result.rows[0] ?? null;
+}
+
+export async function deleteUserById(id) {
+  const result = await pool.query(
+    `DELETE FROM users WHERE id = $1 RETURNING ${PUBLIC_COLUMNS}`,
+    [id],
+  );
+  return result.rows[0] ?? null;
 }

@@ -119,3 +119,30 @@ export function validateChallenge(body) {
 
   return null;
 }
+
+const ALLOWED_MEDIA_TYPES = ["IMAGE", "CODE", "TEXT"];
+
+export function validateSubmission(body, { requireChallengeId = true } = {}) {
+  const { challenge_id, title, description, media_type, code_content } = body ?? {};
+
+  if (requireChallengeId) {
+    const parsedChallenge = Number(challenge_id);
+    if (!Number.isInteger(parsedChallenge) || parsedChallenge <= 0) {
+      return "A valid challenge must be selected";
+    }
+  }
+  if (typeof title !== "string" || title.trim().length < 3 || title.trim().length > 200) {
+    return "Submission title must be between 3 and 200 characters";
+  }
+  if (typeof description !== "string" || description.trim().length < 10) {
+    return "Description must be at least 10 characters";
+  }
+  if (media_type !== undefined && !ALLOWED_MEDIA_TYPES.includes(media_type)) {
+    return `Media type must be one of: ${ALLOWED_MEDIA_TYPES.join(", ")}`;
+  }
+  if (code_content !== undefined && typeof code_content !== "string") {
+    return "Code content must be a string";
+  }
+
+  return null;
+}

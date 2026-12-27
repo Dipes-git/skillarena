@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import { AppError } from "../utils/AppError.js";
+import { removeUpload } from "../utils/files.js";
 import { validateLogin, validateRegister } from "../utils/validator.js";
 import {
   clearCookieOptions,
@@ -29,34 +30,48 @@ function deriveUsername(name, providedUsername) {
 }
 
 export async function register(req, res) {
-  const validationError = validateRegister(req.body);
-  if (validationError) {
-    throw new AppError(validationError, 400);
+  const uploadedAvatar = req.file ? `avatars/${req.file.filename}` : "";
+
+  try {
+    const validationError = validateRegister(req.body);
+    if (validationError) {
+      throw new AppError(validationError, 400);
+    }
+
+    if (!uploadedAvatar) {
+      throw new AppError("Profile picture is required for user registration", 400);
+    }
+
+    const rawName = req.body.name?.trim() || req.body.username?.trim();
+    const username = deriveUsername(rawName, req.body.username);
+    const email = req.body.email.trim().toLowerCase();
+
+    const existingByEmail = await findByEmail(email);
+    if (existingByEmail) {
+      throw new AppError("Email already registered", 409);
+    }
+
+    const existingByUsername = await findByEmailOrUsername(username);
+    if (existingByUsername) {
+      throw new AppError("Username already taken", 409);
+    }
+
+    const passwordHash = await bcrypt.hash(req.body.password, 10);
+    const user = await createUser({
+      name: rawName,
+      username,
+      email,
+      passwordHash,
+      avatarUrl: uploadedAvatar,
+    });
+
+    return res.status(201).json({ message: "Registered successfully", user });
+  } catch (error) {
+    if (uploadedAvatar) {
+      await removeUpload(uploadedAvatar);
+    }
+    throw error;
   }
-
-  const rawName = req.body.name?.trim() || req.body.username?.trim();
-  const username = deriveUsername(rawName, req.body.username);
-  const email = req.body.email.trim().toLowerCase();
-
-  const existingByEmail = await findByEmail(email);
-  if (existingByEmail) {
-    throw new AppError("Email already registered", 409);
-  }
-
-  const existingByUsername = await findByEmailOrUsername(username);
-  if (existingByUsername) {
-    throw new AppError("Username already taken", 409);
-  }
-
-  const passwordHash = await bcrypt.hash(req.body.password, 10);
-  const user = await createUser({
-    name: rawName,
-    username,
-    email,
-    passwordHash,
-  });
-
-  return res.status(201).json({ message: "Registered successfully", user });
 }
 
 export async function login(req, res) {

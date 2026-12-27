@@ -1,26 +1,25 @@
 import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js";
+import profileRoutes from "./src/routes/profileRoutes.js";
 import categoryRoutes from "./src/routes/categoryRoutes.js";
 import challengeRoutes from "./src/routes/challengeRoutes.js";
+import submissionRoutes from "./src/routes/submissionRoutes.js";
+import userRoutes from "./src/routes/userRoutes.js";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
 import { initDb } from "./src/config/initDb.js";
+import { UPLOADS_ROOT } from "./src/config/path.js";
 import { validateAuthConfiguration } from "./src/utils/token.js";
 import pool from "./src/config/db.js";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const UPLOAD_ROOT = path.join(__dirname, "uploads");
 for (const sub of ["avatars", "submissions", "briefs"]) {
-  fs.mkdirSync(path.join(UPLOAD_ROOT, sub), { recursive: true });
+  fs.mkdirSync(path.join(UPLOADS_ROOT, sub), { recursive: true });
 }
 
 const app = express();
@@ -47,7 +46,14 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger);
-app.use("/uploads", express.static(UPLOAD_ROOT));
+app.use(
+  "/uploads/avatars",
+  express.static(path.join(UPLOADS_ROOT, "avatars"), { maxAge: "7d" }),
+);
+app.use(
+  "/uploads/submissions",
+  express.static(path.join(UPLOADS_ROOT, "submissions"), { maxAge: "7d" }),
+);
 
 app.get("/", (req, res) => {
   res.send("SkillArena backend is running");
@@ -66,13 +72,16 @@ app.get("/api/health", async (req, res) => {
 app.get("/api/about", (req, res) => {
   res.json({
     project: "SkillArena",
-    version: "1.3.0",
-    sprint: 4,
+    version: "1.4.0",
+    sprint: 5,
   });
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/profile", profileRoutes);
 app.use("/api/categories", categoryRoutes);
+app.use("/api/submissions", submissionRoutes);
+app.use("/api/users", userRoutes);
 app.use("/api", challengeRoutes);
 
 app.use(notFound);

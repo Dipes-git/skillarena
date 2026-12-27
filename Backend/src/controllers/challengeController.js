@@ -1,5 +1,6 @@
 import { AppError } from "../utils/AppError.js";
 import { validateChallenge } from "../utils/validator.js";
+import { removeUpload, uploadPath } from "../utils/files.js";
 import { listCategories } from "../models/categoryModel.js";
 import {
   createChallenge,
@@ -8,6 +9,7 @@ import {
   getDashboardStats,
   listChallenges,
   listLeaderboard,
+  setChallengePdf,
   updateChallenge,
 } from "../models/challengeModel.js";
 
@@ -84,7 +86,67 @@ export async function removeChallenge(req, res) {
   if (!deleted) {
     throw new AppError("Challenge not found", 404);
   }
+  await removeUpload(deleted.pdf_url);
   res.json({ message: "Challenge deleted", challenge: deleted });
+}
+
+export async function uploadChallengeBrief(req, res) {
+  if (!req.file) {
+    throw new AppError("Choose a PDF brief to upload", 400);
+  }
+
+  const newPath = `briefs/${req.file.filename}`;
+  try {
+    const id = parseId(req.params.id);
+    const existing = await findChallengeById(id);
+    if (!existing) {
+      throw new AppError("Challenge not found", 404);
+    }
+    const updated = await setChallengePdf(id, newPath);
+    await removeUpload(existing.pdf_url);
+    res.json({ message: "Challenge brief uploaded", challenge: updated });
+  } catch (error) {
+    await removeUpload(newPath);
+    throw error;
+  }
+}
+
+export async function deleteChallengeBrief(req, res) {
+  const id = parseId(req.params.id);
+  const existing = await findChallengeById(id);
+  if (!existing) {
+    throw new AppError("Challenge not found", 404);
+  }
+
+  const updated = await setChallengePdf(id, null);
+  await removeUpload(existing.pdf_url);
+  res.json({ message: "Challenge brief removed", challenge: updated });
+}
+
+export async function downloadChallengeBrief(req, res, next) {
+  const id = parseId(req.params.id);
+  const challenge = await findChallengeById(id);
+  if (!challenge) {
+    throw new AppError("Challenge not found", 404);
+  }
+  if (!challenge.pdf_url) {
+    throw new AppError("This challenge has no PDF brief attached", 404);
+  }
+
+  const cleaned = challenge.pdf_url.replace(/^\/?uploads\//, "");
+  res.sendFile(
+    uploadPath(cleaned),
+    {
+      headers: {
+        "Content-Disposition": `inline; filename="challenge-${challenge.id}-brief.pdf"`,
+      },
+    },
+    (err) => {
+      if (err && !res.headersSent) {
+        next(new AppError("Brief file not found on server", 404));
+      }
+    },
+  );
 }
 
 export async function getDashboard(req, res) {

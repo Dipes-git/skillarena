@@ -19,3 +19,11 @@ export function updateChallenge(id, payload) {
 export function deleteChallenge(id) {
   return api(`/challenges/${id}`, { method: "DELETE" });
 }
+
+export function uploadChallengeBrief(id, formData) {
+  return api(`/challenges/${id}/brief`, { method: "PUT", body: formData });
+}
+
+export function deleteChallengeBrief(id) {
+  return api(`/challenges/${id}/brief`, { method: "DELETE" });
+}
