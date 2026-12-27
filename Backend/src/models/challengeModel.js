@@ -4,6 +4,7 @@ export async function listChallenges() {
   const result = await pool.query(
     `SELECT ch.id, ch.title, ch.category_id, cat.name AS category_name, cat.color AS category_color,
             ch.description, ch.rules, ch.difficulty, ch.point_value, ch.pdf_url,
+            (ch.pdf_url IS NOT NULL AND ch.pdf_url <> '') AS has_brief,
             ch.status, ch.deadline_hours, ch.created_by, ch.created_at,
             COUNT(s.id)::int AS submission_count
      FROM challenges ch
@@ -19,6 +20,7 @@ export async function findChallengeById(id) {
   const result = await pool.query(
     `SELECT ch.id, ch.title, ch.category_id, cat.name AS category_name, cat.color AS category_color,
             ch.description, ch.rules, ch.difficulty, ch.point_value, ch.pdf_url,
+            (ch.pdf_url IS NOT NULL AND ch.pdf_url <> '') AS has_brief,
             ch.status, ch.deadline_hours, ch.created_by, ch.created_at,
             COUNT(s.id)::int AS submission_count
      FROM challenges ch
@@ -74,11 +76,23 @@ export async function updateChallenge(
   return findChallengeById(id);
 }
 
+export async function setChallengePdf(id, pdfUrl) {
+  const result = await pool.query(
+    `UPDATE challenges
+     SET pdf_url = $2
+     WHERE id = $1
+     RETURNING id`,
+    [id, pdfUrl],
+  );
+  if (result.rowCount === 0) return null;
+  return findChallengeById(id);
+}
+
 export async function deleteChallenge(id) {
   const result = await pool.query(
     `DELETE FROM challenges
      WHERE id = $1
-     RETURNING id, title`,
+     RETURNING id, title, pdf_url`,
     [id],
   );
   return result.rows[0] ?? null;
@@ -86,7 +100,7 @@ export async function deleteChallenge(id) {
 
 export async function listLeaderboard(limit = 5) {
   const result = await pool.query(
-    `SELECT id, name, username, role, points, streak, wins
+    `SELECT id, name, username, role, avatar_url, points, streak, wins
      FROM users
      WHERE status = 'active'
      ORDER BY points DESC, wins DESC, id ASC

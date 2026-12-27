@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import Container from "../components/layout/Container";
+import Avatar from "../components/ui/Avatar";
 import Alert from "../components/ui/Alert";
 import { useAuth } from "../hooks/useAuth";
 import { getDashboard } from "../api/dashboard";
+import { getCategoryCover } from "../utils/categoryMedia";
 
 const phaseGroups = [
   { key: "SUBMISSION", label: "Open for Submissions" },
@@ -46,27 +48,42 @@ export default function Dashboard() {
       <section className="border-b border-line bg-hero-tint">
         <Container className="py-8 sm:py-10">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div>
-              <h1 className="text-[28px] font-bold tracking-tight text-ink sm:text-[34px]">
-                {user.name}
-              </h1>
-              <p className="mt-1 text-sm text-muted">
-                @{user.username} &middot;{" "}
-                <span className="font-semibold uppercase text-ink">{user.role}</span>{" "}
-                &middot; Joined{" "}
-                <span className="tabular-mono text-ink">
-                  {new Date(user.created_at).toLocaleString()}
-                </span>
-              </p>
+            <div className="flex items-center gap-4">
+              <Avatar user={user} size="md" />
+              <div>
+                <h1 className="text-[28px] font-bold tracking-tight text-ink sm:text-[34px]">
+                  {user.name}
+                </h1>
+                <p className="mt-1 text-sm text-muted">
+                  @{user.username} &middot;{" "}
+                  <span className="font-semibold uppercase text-ink">{user.role}</span>{" "}
+                  &middot; Joined{" "}
+                  <span className="tabular-mono text-ink">
+                    {new Date(user.created_at).toLocaleString()}
+                  </span>
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                to="/challenges"
+                to="/submissions"
                 className="inline-flex items-center gap-1.5 rounded-[6px] bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
               >
-                Browse challenges
+                Submit entry
                 <ArrowUpRight size={15} />
+              </Link>
+              <Link
+                to="/challenges"
+                className="inline-flex items-center gap-1.5 rounded-[6px] border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-page"
+              >
+                Browse challenges
+              </Link>
+              <Link
+                to="/profile"
+                className="inline-flex items-center gap-1.5 rounded-[6px] border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-page"
+              >
+                Profile
               </Link>
               {user.role === "admin" && (
                 <Link
@@ -180,64 +197,77 @@ export default function Dashboard() {
                         </div>
 
                         <div className="overflow-hidden rounded-[10px] border border-line bg-surface divide-y divide-line">
-                          {items.map((ch) => (
-                            <article
-                              key={ch.id}
-                              style={{ borderLeftColor: ch.category_color || "#005F73" }}
-                              className="border-l-4 px-5 py-5 transition-colors hover:bg-page/60"
-                            >
-                              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                                <div className="min-w-0 flex-1">
-                                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-                                    <span className="font-semibold text-ink">
-                                      {ch.category_name || "General"}
-                                    </span>
-                                    <span>&middot;</span>
-                                    <span>{ch.difficulty}</span>
-                                    <span>&middot;</span>
-                                    <span className="tabular-mono font-medium text-accent">
-                                      +{ch.point_value} pts
-                                    </span>
+                          {items.map((ch) => {
+                            const cover = getCategoryCover(ch.category_name);
+                            return (
+                              <article
+                                key={ch.id}
+                                style={{ borderLeftColor: ch.category_color || "#005F73" }}
+                                className="border-l-4 px-5 py-5 transition-colors hover:bg-page/60"
+                              >
+                                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                                  <img
+                                    src={cover.src}
+                                    alt={cover.alt}
+                                    width="320"
+                                    height="220"
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="aspect-[16/9] w-full shrink-0 rounded-[6px] border border-line bg-hero-tint object-cover sm:aspect-[4/3] sm:w-36"
+                                  />
+
+                                  <div className="min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+                                      <span className="font-semibold text-ink">
+                                        {ch.category_name || "General"}
+                                      </span>
+                                      <span>&middot;</span>
+                                      <span>{ch.difficulty}</span>
+                                      <span>&middot;</span>
+                                      <span className="tabular-mono font-medium text-accent">
+                                        +{ch.point_value} pts
+                                      </span>
+                                    </div>
+
+                                    <h3 className="mt-1.5 text-base font-bold text-ink">
+                                      {ch.title}
+                                    </h3>
+
+                                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                                      {ch.description}
+                                    </p>
+
+                                    {ch.rules && (
+                                      <p className="mt-2.5 text-xs leading-relaxed text-muted">
+                                        <span className="font-semibold text-ink">Rules: </span>
+                                        {ch.rules}
+                                      </p>
+                                    )}
                                   </div>
 
-                                  <h3 className="mt-1.5 text-base font-bold text-ink">
-                                    {ch.title}
-                                  </h3>
-
-                                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                                    {ch.description}
-                                  </p>
-
-                                  {ch.rules && (
-                                    <p className="mt-2.5 text-xs leading-relaxed text-muted">
-                                      <span className="font-semibold text-ink">Rules: </span>
-                                      {ch.rules}
-                                    </p>
-                                  )}
-                                </div>
-
-                                <div className="tabular-mono flex shrink-0 items-center justify-between gap-4 border-t border-line pt-3 text-xs text-muted sm:w-36 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0 sm:text-right">
-                                  <div>
-                                    <p className="font-semibold text-ink">
-                                      {ch.deadline_hours > 0
-                                        ? `${ch.deadline_hours}h left`
-                                        : "Closed"}
-                                    </p>
-                                    <p className="mt-0.5">
-                                      {ch.submission_count}{" "}
-                                      {ch.submission_count === 1 ? "entry" : "entries"}
-                                    </p>
+                                  <div className="tabular-mono flex shrink-0 items-center justify-between gap-4 border-t border-line pt-3 text-xs text-muted sm:w-32 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0 sm:text-right">
+                                    <div>
+                                      <p className="font-semibold text-ink">
+                                        {ch.deadline_hours > 0
+                                          ? `${ch.deadline_hours}h left`
+                                          : "Closed"}
+                                      </p>
+                                      <p className="mt-0.5">
+                                        {ch.submission_count}{" "}
+                                        {ch.submission_count === 1 ? "entry" : "entries"}
+                                      </p>
+                                    </div>
+                                    <Link
+                                      to="/challenges"
+                                      className="font-sans text-xs font-semibold text-accent hover:underline"
+                                    >
+                                      Open brief &rarr;
+                                    </Link>
                                   </div>
-                                  <Link
-                                    to="/challenges"
-                                    className="font-sans text-xs font-semibold text-accent hover:underline"
-                                  >
-                                    Open brief &rarr;
-                                  </Link>
                                 </div>
-                              </div>
-                            </article>
-                          ))}
+                              </article>
+                            );
+                          })}
                         </div>
                       </div>
                     );
@@ -274,17 +304,22 @@ export default function Dashboard() {
                               {String(index + 1).padStart(2, "0")}
                             </td>
                             <td className="px-2 py-3">
-                              <p className="font-semibold text-ink">
-                                @{member.username}
-                                {isMe && (
-                                  <span className="ml-1.5 text-xs font-normal text-accent">
-                                    (you)
-                                  </span>
-                                )}
-                              </p>
-                              <p className="tabular-mono text-xs text-muted">
-                                {member.wins}W &middot; {member.streak}d streak
-                              </p>
+                              <div className="flex items-center gap-2.5">
+                                <Avatar user={member} size="sm" />
+                                <div>
+                                  <p className="font-semibold text-ink">
+                                    @{member.username}
+                                    {isMe && (
+                                      <span className="ml-1.5 text-xs font-normal text-accent">
+                                        (you)
+                                      </span>
+                                    )}
+                                  </p>
+                                  <p className="tabular-mono text-xs text-muted">
+                                    {member.wins}W &middot; {member.streak}d streak
+                                  </p>
+                                </div>
+                              </div>
                             </td>
                             <td className="tabular-mono py-3 pl-2 pr-5 text-right font-bold text-ink">
                               {member.points}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Container from "../layout/Container";
+import { getCategoryCover } from "../../utils/categoryMedia";
 
 const boardChallenges = [
   {
@@ -74,12 +75,11 @@ export default function ChallengeDirectory() {
           </Link>
         </div>
 
-        {/* Phase Tabs (Replaces status badges on individual cards) */}
         <div className="mt-6 flex flex-wrap gap-2 border-b border-line pb-3">
           <button
             type="button"
             onClick={() => setActivePhase("ALL")}
-            className={`rounded-[6px] px-3 py-2 text-sm font-semibold transition-colors duration-150 ease-out ${
+            className={`cursor-pointer rounded-[6px] px-3 py-2 text-sm font-semibold transition-colors duration-150 ease-out ${
               activePhase === "ALL"
                 ? "bg-accent text-white"
                 : "text-muted hover:bg-surface hover:text-ink"
@@ -92,7 +92,7 @@ export default function ChallengeDirectory() {
               key={group.key}
               type="button"
               onClick={() => setActivePhase(group.key)}
-              className={`rounded-[6px] px-3 py-2 text-sm font-semibold transition-colors duration-150 ease-out ${
+              className={`cursor-pointer rounded-[6px] px-3 py-2 text-sm font-semibold transition-colors duration-150 ease-out ${
                 activePhase === group.key
                   ? "bg-accent text-white"
                   : "text-muted hover:bg-surface hover:text-ink"
@@ -112,38 +112,53 @@ export default function ChallengeDirectory() {
               <div key={group.key}>
                 <h3 className="text-base font-bold text-ink">{group.label}</h3>
                 <div className="mt-3 flex flex-col gap-4">
-                  {items.map((item) => (
-                    <article
-                      key={item.id}
-                      className={`grid gap-4 rounded-[10px] border border-line border-l-4 ${item.accentBorder} bg-surface p-6 transition-shadow duration-150 ease-out hover:shadow-[0_2px_6px_rgba(17,24,39,0.06)] lg:grid-cols-12 lg:items-center`}
-                    >
-                      <div className="lg:col-span-8">
-                        <p className="text-sm text-muted">
-                          <span className="font-semibold text-ink">{item.category}</span> &middot;{" "}
-                          {item.difficulty}
-                        </p>
-
-                        <h4 className="mt-2 text-[20px] font-semibold leading-[1.35] text-ink">
-                          {item.title}
-                        </h4>
-
-                        <p className="mt-2 text-sm leading-[1.5] text-muted">{item.rules}</p>
-                      </div>
-
-                      <div className="flex items-center justify-between gap-4 border-t border-line pt-4 lg:col-span-4 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
-                        <div className="tabular-mono flex items-center gap-4 lg:flex-col lg:items-end lg:gap-1">
-                          <span className="text-base font-semibold text-ink">{item.points}</span>
-                          <span className="text-sm text-muted">{item.meta}</span>
+                  {items.map((item) => {
+                    const cover = getCategoryCover(item.category);
+                    return (
+                      <article
+                        key={item.id}
+                        className={`grid gap-5 overflow-hidden rounded-[10px] border border-line border-l-4 ${item.accentBorder} bg-surface p-5 transition-shadow duration-150 ease-out hover:shadow-[0_2px_6px_rgba(17,24,39,0.06)] lg:grid-cols-12 lg:items-center`}
+                      >
+                        <div className="lg:col-span-3">
+                          <img
+                            src={cover.src}
+                            alt={cover.alt}
+                            width="480"
+                            height="320"
+                            loading="lazy"
+                            decoding="async"
+                            className="aspect-[16/10] w-full rounded-[6px] border border-line bg-hero-tint object-cover"
+                          />
                         </div>
-                        <Link
-                          to="/login"
-                          className="rounded-[6px] border border-line bg-surface px-3 py-2 text-sm font-semibold text-ink transition-colors duration-150 ease-out hover:bg-page active:bg-slate-200"
-                        >
-                          View brief
-                        </Link>
-                      </div>
-                    </article>
-                  ))}
+
+                        <div className="lg:col-span-6">
+                          <p className="text-sm text-muted">
+                            <span className="font-semibold text-ink">{item.category}</span> &middot;{" "}
+                            {item.difficulty}
+                          </p>
+
+                          <h4 className="mt-1.5 text-[20px] font-semibold leading-[1.35] text-ink">
+                            {item.title}
+                          </h4>
+
+                          <p className="mt-2 text-sm leading-[1.5] text-muted">{item.rules}</p>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-4 border-t border-line pt-4 lg:col-span-3 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
+                          <div className="tabular-mono flex items-center gap-4 lg:flex-col lg:items-end lg:gap-1">
+                            <span className="text-base font-semibold text-ink">{item.points}</span>
+                            <span className="text-sm text-muted">{item.meta}</span>
+                          </div>
+                          <Link
+                            to="/login"
+                            className="rounded-[6px] border border-line bg-surface px-3 py-2 text-sm font-semibold text-ink transition-colors duration-150 ease-out hover:bg-page"
+                          >
+                            View brief
+                          </Link>
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
               </div>
             );

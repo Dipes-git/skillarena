@@ -28,9 +28,8 @@ export default function AuthCard({ title, subtitle, children }) {
 
   return (
     <div className="bg-page">
-      <div className="mx-auto grid min-h-[calc(100vh-8rem)] max-w-[1200px] lg:grid-cols-12">
-        {/* Left Editorial Panel (Deep Marine Teal) */}
-        <div className="flex flex-col justify-between bg-[#003844] px-6 py-10 text-white sm:px-10 lg:col-span-5 lg:py-14">
+      <div className="mx-auto grid min-h-[calc(100vh-8rem)] max-w-[1440px] 2xl:max-w-[1600px] lg:grid-cols-12">
+        <div className="flex flex-col justify-between bg-[#003844] px-6 py-10 text-white sm:px-10 lg:col-span-5 lg:py-12">
           <div>
             <p className="tabular-mono text-xs text-white/70">SkillArena &middot; Member Access</p>
 
@@ -45,22 +44,34 @@ export default function AuthCard({ title, subtitle, children }) {
               standing across four disciplines.
             </p>
 
-            <ol className="mt-8 divide-y divide-white/15 border-y border-white/15">
+            <figure className="mt-6 overflow-hidden rounded-[8px] border border-white/15">
+              <img
+                src="/gallery/arena-design.jpg"
+                alt="Printed interface wireframes and marine-teal swatches on a studio desk"
+                width="720"
+                height="480"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </figure>
+
+            <ol className="mt-6 divide-y divide-white/15 border-y border-white/15">
               {steps.map((step) => (
-                <li key={step.num} className="flex gap-4 py-4">
+                <li key={step.num} className="flex gap-4 py-3.5">
                   <span className="tabular-mono pt-0.5 text-xs font-semibold text-[#7DD3E8]">
                     {step.num}
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-white">{step.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-white/70">{step.body}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-white/70">{step.body}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
 
-          <dl className="mt-8 grid grid-cols-2 gap-4 pt-4 text-xs">
+          <dl className="mt-6 grid grid-cols-2 gap-4 pt-2 text-xs">
             <div>
               <dt className="text-white/60">Disciplines</dt>
               <dd className="mt-1 font-medium text-white">Design, Code, Writing, Photo</dd>
@@ -72,8 +83,7 @@ export default function AuthCard({ title, subtitle, children }) {
           </dl>
         </div>
 
-        {/* Right Form Panel */}
-        <div className="flex items-center justify-center px-6 py-10 sm:px-10 lg:col-span-7 lg:py-14">
+        <div className="flex items-center justify-center px-6 py-10 sm:px-10 lg:col-span-7 lg:py-12">
           <div className="w-full max-w-lg overflow-hidden rounded-[10px] border border-line bg-surface">
             <div className="flex border-b border-line bg-hero-tint/50">
               <NavLink to="/login" className={tabClass}>
